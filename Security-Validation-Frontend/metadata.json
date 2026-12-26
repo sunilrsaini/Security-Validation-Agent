@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel Security Validation",
+  "description": "Enterprise security validation platform with full-spectrum SAST, DAST, SCA scanning, live telemetry, differential benchmarks, and compliance governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

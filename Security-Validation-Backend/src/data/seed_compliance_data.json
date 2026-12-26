@@ -1,0 +1,2956 @@
+{
+  "modules": [
+    {
+      "id": "MOD-SAST",
+      "code": "SAST-CORE",
+      "name": "Static Application Security Testing (SAST)",
+      "scanner_engine": "SonarQube Enterprise + Semgrep AST Engine",
+      "category": "CODE_ANALYSIS",
+      "description": "Deep abstract syntax tree and taint-flow analysis on source code for injection, access-control, deserialization, and CWE violations.",
+      "tags": [
+        "sast_agent",
+        "source-code",
+        "ast",
+        "taint-analysis"
+      ],
+      "is_active": true
+    },
+    {
+      "id": "MOD-SCA",
+      "code": "SCA-SUPPLY",
+      "name": "Software Composition Analysis (SCA)",
+      "scanner_engine": "Trivy Scanner + Grype CycloneDX SBOM Verifier",
+      "category": "SUPPLY_CHAIN",
+      "description": "Software supply chain inspection across package manifests, lockfiles, SBOMs, and public CVE advisory registries.",
+      "tags": [
+        "sca_agent",
+        "dependencies",
+        "sbom",
+        "cve"
+      ],
+      "is_active": true
+    },
+    {
+      "id": "MOD-DAST",
+      "code": "DAST-DYN",
+      "name": "Dynamic Application Security Testing (DAST)",
+      "scanner_engine": "OWASP ZAP Dynamic Proxy + Sentinel Micro-Fuzzer",
+      "category": "DYNAMIC_TESTING",
+      "description": "Authorized black-box and grey-box runtime endpoint scanning, ingress fuzzing, auth boundaries, and CORS verification.",
+      "tags": [
+        "dast_agent",
+        "api",
+        "runtime",
+        "fuzzing"
+      ],
+      "is_active": true
+    },
+    {
+      "id": "MOD-SECRETS",
+      "code": "SEC-GUARD",
+      "name": "Secrets & Credential Leakage Scanner (SECRETS)",
+      "scanner_engine": "GitLeaks Deep Scan + Shannon Entropy Analyzer",
+      "category": "CREDENTIALS",
+      "description": "Zero-tolerance detection and redaction for API keys, tokens, certificates, cloud credentials, and connection strings.",
+      "tags": [
+        "secrets_agent",
+        "credentials",
+        "entropy",
+        "redaction"
+      ],
+      "is_active": true
+    },
+    {
+      "id": "MOD-IAC",
+      "code": "IAC-POLICY",
+      "name": "Cloud & Infrastructure as Code (IaC)",
+      "scanner_engine": "Checkov + Terraform Compliance Engine",
+      "category": "INFRASTRUCTURE",
+      "description": "Kubernetes manifest, Terraform HCL, Dockerfile, and CI/CD posture validation enforcing CIS benchmarks and least privilege.",
+      "tags": [
+        "iac_agent",
+        "kubernetes",
+        "terraform",
+        "docker"
+      ],
+      "is_active": true
+    },
+    {
+      "id": "MOD-GATE",
+      "code": "GATE-DELTA",
+      "name": "Delta Gate Aggregator & Arbiter (GATE)",
+      "scanner_engine": "Sentinel Governance & Attestation Compiler",
+      "category": "GOVERNANCE",
+      "description": "Multi-agent findings aggregator, deduplicator, confidence reconciler, and 5-section attestation report compiler.",
+      "tags": [
+        "delta_gate_agent",
+        "aggregation",
+        "compliance",
+        "attestation"
+      ],
+      "is_active": true
+    }
+  ],
+  "checklists": [
+    {
+      "id": "CHK-DAST-01",
+      "code": "CHK-DAST-01",
+      "title": "Authorized Scope & Environment Boundaries",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Only test endpoints and environments you are authorized to assess",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "Rules of Engagement / ISO 27001 A.12.6.1",
+      "description": "Ensure dynamic testing is strictly confined to explicitly authorized staging/test environments and API endpoints.",
+      "purpose": "Prevent disruption of production environments or unauthorized scanning of third-party domains.",
+      "risk_addressed": "Unintentional production outage, Legal violation, Service disruption.",
+      "required_evidence": "Target URL configuration, authorization tokens, staging environment flags.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Sentinel Red Team Rules of Engagement",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All dynamic runtime testing suites",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-01A",
+          "title": "Validate Target Host Against Authorized Staging Enclave",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-SCOPE-001",
+          "passCriteria": "Target host matches *.staging.sentinel or *.test.internal enclave.",
+          "remediationGuidance": "Restrict scan targets to verified pre-production environments."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-01A",
+          "title": "Validate Target Host Against Authorized Staging Enclave",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-SCOPE-001",
+          "passCriteria": "Target host matches *.staging.sentinel or *.test.internal enclave.",
+          "remediationGuidance": "Restrict scan targets to verified pre-production environments."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-02",
+      "code": "CHK-DAST-02",
+      "title": "Authentication Bypass & Weak Session Behavior",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Authentication bypass and weak session behavior",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "API2:2023-Broken Authentication / CWE-287",
+      "description": "Fuzz authentication endpoints for token tampering, missing signature validation, password brute-forcing, and session fixation.",
+      "purpose": "Verify runtime authentication mechanisms withstand live exploitation.",
+      "risk_addressed": "Unauthorized account takeover, Credential bypass.",
+      "required_evidence": "HTTP request/response logs from auth probe sequences.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Web Security Testing Guide (WSTG)",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Public & partner authentication endpoints",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-02A",
+          "title": "Verify Rejection of Forged and Expired JWT Tokens",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-AUTH-001",
+          "passCriteria": "Endpoints return HTTP 401 when presented with expired, forged, or unsigned tokens.",
+          "remediationGuidance": "Enforce strict cryptographic signature and expiration verification on all gateway filters."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-02A",
+          "title": "Verify Rejection of Forged and Expired JWT Tokens",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-AUTH-001",
+          "passCriteria": "Endpoints return HTTP 401 when presented with expired, forged, or unsigned tokens.",
+          "remediationGuidance": "Enforce strict cryptographic signature and expiration verification on all gateway filters."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-03",
+      "code": "CHK-DAST-03",
+      "title": "Broken Object & Function Level Authorization (BOLA/BFLA)",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Broken object-level and function-level authorization",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "API1:2023 & API5:2023 / CWE-639, CWE-285",
+      "description": "Test endpoints with user A credentials accessing object IDs belonging to user B, or standard users invoking admin routes.",
+      "purpose": "Detect missing authorization logic in runtime API handlers.",
+      "risk_addressed": "Horizontal/vertical data breaches, Admin privilege abuse.",
+      "required_evidence": "Multi-role test accounts and HTTP responses demonstrating object-level access.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP API Security Top 10 \u00a7API1",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All REST & GraphQL object retrieval endpoints",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-03A",
+          "title": "Cross-Tenant Object Access Denial (HTTP 403/404)",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-BOLA-001",
+          "passCriteria": "Non-owner requests for object IDs strictly return HTTP 403 or 404.",
+          "remediationGuidance": "Bind resource queries to the authenticated user's session identifier."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-03A",
+          "title": "Cross-Tenant Object Access Denial (HTTP 403/404)",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-BOLA-001",
+          "passCriteria": "Non-owner requests for object IDs strictly return HTTP 403 or 404.",
+          "remediationGuidance": "Bind resource queries to the authenticated user's session identifier."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-04",
+      "code": "CHK-DAST-04",
+      "title": "Excessive Data Exposure & Sensitive Property Leaks",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Data exposure through APIs, including excessive returned properties",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "API3:2023-Broken Object Property Level Auth / CWE-213",
+      "description": "Analyze API JSON responses for sensitive fields (passwords, social security numbers, internal IDs, debug metadata) exposed unnecessarily.",
+      "purpose": "Ensure responses return only fields required by the user interface.",
+      "risk_addressed": "Data privacy violation, Mass parameter exposure, Identity theft.",
+      "required_evidence": "Response payload schemas inspected across representative queries.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "GDPR Compliance Technical Controls \u00a725",
+      "status": "ACTIVE",
+      "sla_days": 3.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All API endpoints returning user or entity records",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-04A",
+          "title": "Enforce Response DTO Data Filtering",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-EXPOSURE-001",
+          "passCriteria": "Zero responses containing sensitive attributes like password_hash, ssn, or secret_key.",
+          "remediationGuidance": "Use explicit response serialization models (Pydantic response_model, DTOs)."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-04A",
+          "title": "Enforce Response DTO Data Filtering",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-EXPOSURE-001",
+          "passCriteria": "Zero responses containing sensitive attributes like password_hash, ssn, or secret_key.",
+          "remediationGuidance": "Use explicit response serialization models (Pydantic response_model, DTOs)."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-05",
+      "code": "CHK-DAST-05",
+      "title": "Dynamic Injection, XSS, SSRF & Input Fuzzing",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Injection, XSS, SSRF, unsafe redirects, and input-handling flaws",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "WSTG-INPV / CWE-89, CWE-79, CWE-918",
+      "description": "Fuzz API query parameters, headers, and request bodies with active injection payloads (SQLi, command injection, open redirects, SSRF).",
+      "purpose": "Detect runtime input-handling vulnerabilities across ingress gateways.",
+      "risk_addressed": "Live server compromise, Database corruption, Phishing via open redirect.",
+      "required_evidence": "Fuzzer HTTP traces exhibiting payload reflections, timing anomalies, or error leaks.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Web Security Testing Guide",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Ingress endpoints accepting parameters",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-05A",
+          "title": "Verify Runtime Ingress Payload Validation & WAF Defenses",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-FUZZ-001",
+          "passCriteria": "Endpoints reject injection payloads with 400 Bad Request; zero SQL/OS error syntax returned.",
+          "remediationGuidance": "Deploy WAF rulepacks and strict JSON schema validators at ingress."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-05A",
+          "title": "Verify Runtime Ingress Payload Validation & WAF Defenses",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-FUZZ-001",
+          "passCriteria": "Endpoints reject injection payloads with 400 Bad Request; zero SQL/OS error syntax returned.",
+          "remediationGuidance": "Deploy WAF rulepacks and strict JSON schema validators at ingress."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-06",
+      "code": "CHK-DAST-06",
+      "title": "Cross-Origin Resource Sharing (CORS) & CSRF Posture",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "CSRF and CORS behavior, where relevant to the application's clients",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "CORS Security Best Practices / CWE-942",
+      "description": "Inspect CORS headers for wildcard Access-Control-Allow-Origin: * combined with credentials, or reflection of arbitrary Origin headers.",
+      "purpose": "Prevent cross-origin data exfiltration from authenticated browser sessions.",
+      "risk_addressed": "Unauthorized cross-origin API data theft, CSRF exploitation.",
+      "required_evidence": "HTTP preflight OPTIONS and GET response headers under crafted Origin headers.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Mozilla Web Security Guidelines - CORS",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All browser-facing API endpoints",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-06A",
+          "title": "Prohibit Origin Wildcard with Allow-Credentials: true",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-CORS-001",
+          "passCriteria": "Access-Control-Allow-Origin contains explicit approved domain; no reflection of untrusted origins.",
+          "remediationGuidance": "Maintain an explicit whitelist of trusted frontend domains in CORS middleware."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-06A",
+          "title": "Prohibit Origin Wildcard with Allow-Credentials: true",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-CORS-001",
+          "passCriteria": "Access-Control-Allow-Origin contains explicit approved domain; no reflection of untrusted origins.",
+          "remediationGuidance": "Maintain an explicit whitelist of trusted frontend domains in CORS middleware."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-07",
+      "code": "CHK-DAST-07",
+      "title": "Rate Limiting & Unrestricted Resource Consumption",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Missing or inconsistent rate limits and resource controls",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "API4:2023-Unrestricted Resource Consumption / CWE-770",
+      "description": "Probe endpoints with high-frequency request bursts to confirm rate limiting, pagination size limits, and payload caps are enforced.",
+      "purpose": "Shield microservices from denial of service and algorithmic complexity attacks.",
+      "risk_addressed": "Service degradation, Cloud billing explosion, Brute-force success.",
+      "required_evidence": "HTTP response codes (HTTP 429 Too Many Requests) and Retry-After headers under load.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "CISO Availability & DDoS Defense Directive",
+      "status": "ACTIVE",
+      "sla_days": 3.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Public auth, payment, and search endpoints",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-07A",
+          "title": "Enforce HTTP 429 Throttling on Authentication Endpoints",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-RATELIMIT-001",
+          "passCriteria": "Endpoints return HTTP 429 when threshold exceeds 50 requests/min per IP/token.",
+          "remediationGuidance": "Implement Redis token-bucket rate limiters on ingress reverse-proxy or API Gateway."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-07A",
+          "title": "Enforce HTTP 429 Throttling on Authentication Endpoints",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-RATELIMIT-001",
+          "passCriteria": "Endpoints return HTTP 429 when threshold exceeds 50 requests/min per IP/token.",
+          "remediationGuidance": "Implement Redis token-bucket rate limiters on ingress reverse-proxy or API Gateway."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-08",
+      "code": "CHK-DAST-08",
+      "title": "Runtime File Upload & Download Security Verification",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Unsafe file upload/download behavior",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "WSTG-BUSL / CWE-434",
+      "description": "Send multipart upload tests with executable extensions (.php, .exe, .sh), SVG files with embedded scripts, and oversized archives.",
+      "purpose": "Ensure ingress upload handlers reject malicious file types at runtime.",
+      "risk_addressed": "Remote Code Execution via web shell, Stored XSS via SVG.",
+      "required_evidence": "HTTP response statuses and content-type headers on file serving routes.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP File Upload Testing Guide",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "File upload and asset serving endpoints",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-08A",
+          "title": "Enforce Antivirus/MIME Validation & Content-Disposition: attachment",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-UPLOAD-001",
+          "passCriteria": "Executable uploads rejected; user-downloaded assets served with Content-Disposition: attachment.",
+          "remediationGuidance": "Validate magic byte headers server-side and serve uploaded files from a sandboxed domain."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-08A",
+          "title": "Enforce Antivirus/MIME Validation & Content-Disposition: attachment",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-UPLOAD-001",
+          "passCriteria": "Executable uploads rejected; user-downloaded assets served with Content-Disposition: attachment.",
+          "remediationGuidance": "Validate magic byte headers server-side and serve uploaded files from a sandboxed domain."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-09",
+      "code": "CHK-DAST-09",
+      "title": "Security Misconfiguration, Verbose Errors & Debug Endpoints",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Security misconfiguration, verbose errors, and exposed debug or administrative endpoints",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "API8:2023-Security Misconfiguration / CWE-16",
+      "description": "Probe for exposed administrative consoles, swagger-ui in prod, GraphQL schema introspection, actuator endpoints (/env), and missing HSTS.",
+      "purpose": "Eliminate exposed operational interfaces and unhardened gateway configurations.",
+      "risk_addressed": "Schema reconnaissance, Admin credential bypass, Man-in-the-middle downgrade.",
+      "required_evidence": "HTTP response headers (HSTS, CSP) and status codes for known administrative paths.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "CIS Web Application Server Benchmark",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All externally reachable web routes",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-09A",
+          "title": "Enforce HSTS Transport Security & Disable Production Introspection",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-CONFIG-001",
+          "passCriteria": "Strict-Transport-Security header present (max-age>=31536000); GraphQL introspection returns 400 in prod.",
+          "remediationGuidance": "Add HSTS reverse-proxy headers and disable GraphQL introspection in production environments."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-09A",
+          "title": "Enforce HSTS Transport Security & Disable Production Introspection",
+          "method": "AUTOMATED",
+          "ruleBinding": "DAST-CONFIG-001",
+          "passCriteria": "Strict-Transport-Security header present (max-age>=31536000); GraphQL introspection returns 400 in prod.",
+          "remediationGuidance": "Add HSTS reverse-proxy headers and disable GraphQL introspection in production environments."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-10",
+      "code": "CHK-DAST-10",
+      "title": "API Inventory, Versioning & Zombie Endpoint Management",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Missing, outdated, or inconsistent API inventory and version controls",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "MEDIUM",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "API9:2023-Improper Inventory Management / CWE-1059",
+      "description": "Compare active reachable routes against published OpenAPI contracts to detect shadow, unversioned, or zombie API endpoints.",
+      "purpose": "Maintain 100% visibility over all exposed API surfaces.",
+      "risk_addressed": "Zombie endpoint exploitation, Unpatched legacy route breach.",
+      "required_evidence": "OpenAPI/Swagger documentation compared with discovered endpoints.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Enterprise API Governance Guidelines",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All public & partner APIs",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-10A",
+          "title": "Decommission Unversioned and Deprecated Endpoints",
+          "method": "HYBRID",
+          "ruleBinding": "DAST-INVENTORY-001",
+          "passCriteria": "All exposed endpoints are documented in the central API catalog with explicit deprecation schedules.",
+          "remediationGuidance": "Block traffic to deprecated /v1 routes once superseded by /v2."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-10A",
+          "title": "Decommission Unversioned and Deprecated Endpoints",
+          "method": "HYBRID",
+          "ruleBinding": "DAST-INVENTORY-001",
+          "passCriteria": "All exposed endpoints are documented in the central API catalog with explicit deprecation schedules.",
+          "remediationGuidance": "Block traffic to deprecated /v1 routes once superseded by /v2."
+        }
+      ]
+    },
+    {
+      "id": "CHK-DAST-11",
+      "code": "CHK-DAST-11",
+      "title": "Unsafe Consumption of Third-Party API Responses",
+      "agent_name": "dast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Unsafe handling of responses from third-party APIs",
+      "module_id": "MOD-DAST",
+      "module_name": "Dynamic Application Security Testing (DAST)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP API Security Top 10",
+      "standard_ref": "API10:2023-Unsafe Consumption of APIs / CWE-20",
+      "description": "Test how the application handles malformed, oversized, or malicious payloads returned from upstream third-party microservices.",
+      "purpose": "Prevent upstream provider compromises from pivoting into the internal application tier.",
+      "risk_addressed": "Cascading failures, Second-order injection via upstream supplier.",
+      "required_evidence": "Upstream client integration tests and timeout/circuit-breaker behavior.",
+      "default_selected": false,
+      "selected": false,
+      "owner_policy_source": "Third-Party Integration Security Policy",
+      "status": "ACTIVE",
+      "sla_days": 14.0,
+      "author": "DAST Runtime Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Integrations with payment gateways and external partners",
+      "applicable_project_type_ids": [
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-DAST-11A",
+          "title": "Validate Third-Party Payloads with Strict Schemas & Circuit Breakers",
+          "method": "MANUAL",
+          "ruleBinding": "DAST-3RD-001",
+          "passCriteria": "Responses from external APIs pass schema validation before deserialization.",
+          "remediationGuidance": "Apply strict input sanitization and timeout circuit breakers on external service calls."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-DAST-11A",
+          "title": "Validate Third-Party Payloads with Strict Schemas & Circuit Breakers",
+          "method": "MANUAL",
+          "ruleBinding": "DAST-3RD-001",
+          "passCriteria": "Responses from external APIs pass schema validation before deserialization.",
+          "remediationGuidance": "Apply strict input sanitization and timeout circuit breakers on external service calls."
+        }
+      ]
+    },
+    {
+      "id": "CHK-GATE-01",
+      "code": "CHK-GATE-01",
+      "title": "Findings Deduplication & Root Cause Consolidation",
+      "agent_name": "delta_gate_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Duplicate reports of the same underlying cause",
+      "module_id": "MOD-GATE",
+      "module_name": "Delta Gate Aggregator & Arbiter (GATE)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "Sentinel Governance",
+      "standard_ref": "Gate Quality Standard \u00a71",
+      "description": "Aggregate findings across SAST, SCA, DAST, Secrets, and IaC agents; merge duplicate alerts sharing the same root cause while preserving distinct issues in the same file.",
+      "purpose": "Prevent alert fatigue and provide engineering teams with a clean, deduplicated action list.",
+      "risk_addressed": "Alert fatigue, Redundant engineering triage efforts.",
+      "required_evidence": "Finding fingerprints (rule_id:location) aggregated across worker blades.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Sentinel Arbiter Governance Protocol",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "Delta Gate Arbiter",
+      "version": "v1.0.0",
+      "applicable_scope": "All scan findings across all blades",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-GATE-01A",
+          "title": "Automatic Root Cause Fingerprint Merging",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-DEDUP-001",
+          "passCriteria": "Identical alerts merged into Section 4 (Duplicate or Rejected) with clear rationales.",
+          "remediationGuidance": "Preserve distinct vulnerabilities even when located in the same file."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-GATE-01A",
+          "title": "Automatic Root Cause Fingerprint Merging",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-DEDUP-001",
+          "passCriteria": "Identical alerts merged into Section 4 (Duplicate or Rejected) with clear rationales.",
+          "remediationGuidance": "Preserve distinct vulnerabilities even when located in the same file."
+        }
+      ]
+    },
+    {
+      "id": "CHK-GATE-02",
+      "code": "CHK-GATE-02",
+      "title": "Repository Evidence & Specific File Location Verification",
+      "agent_name": "delta_gate_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Findings without exact evidence or full file paths",
+      "module_id": "MOD-GATE",
+      "module_name": "Delta Gate Aggregator & Arbiter (GATE)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "Sentinel Governance",
+      "standard_ref": "Gate Quality Standard \u00a72",
+      "description": "Validate that every candidate finding includes repository-relative file paths, line numbers, and verifiable code or configuration evidence.",
+      "purpose": "Filter out hallucinations, ungrounded alerts, or vague security claims.",
+      "risk_addressed": "False positives, Wasted developer investigation time.",
+      "required_evidence": "Verifiable code snippet or observed evidence present in target repository.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Sentinel Arbiter Governance Protocol",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "Delta Gate Arbiter",
+      "version": "v1.0.0",
+      "applicable_scope": "All worker findings",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-GATE-02A",
+          "title": "Reject Findings Lacking Repository Evidence or Specific Location",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-EVIDENCE-001",
+          "passCriteria": "All confirmed findings possess non-empty file_path and verifiable evidence.",
+          "remediationGuidance": "Reject speculative findings without file backing into Section 4."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-GATE-02A",
+          "title": "Reject Findings Lacking Repository Evidence or Specific Location",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-EVIDENCE-001",
+          "passCriteria": "All confirmed findings possess non-empty file_path and verifiable evidence.",
+          "remediationGuidance": "Reject speculative findings without file backing into Section 4."
+        }
+      ]
+    },
+    {
+      "id": "CHK-GATE-03",
+      "code": "CHK-GATE-03",
+      "title": "Risky Pattern vs Demonstrated Vulnerability Differentiation",
+      "agent_name": "delta_gate_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Claims that confuse a risky pattern with a demonstrated vulnerability",
+      "module_id": "MOD-GATE",
+      "module_name": "Delta Gate Aggregator & Arbiter (GATE)",
+      "severity": "MEDIUM",
+      "enforcement": "WARNING",
+      "compliance_framework": "Sentinel Governance",
+      "standard_ref": "Gate Quality Standard \u00a73",
+      "description": "Distinguish theoretical risky code patterns from demonstrated exploitable paths that can actually be triggered by untrusted input.",
+      "purpose": "Ensure pipeline blocking decisions are reserved for confirmed exploitable vulnerabilities.",
+      "risk_addressed": "Unwarranted CI/CD pipeline blocking.",
+      "required_evidence": "Data flow trace proving attacker controllability.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Sentinel Arbiter Governance Protocol",
+      "status": "ACTIVE",
+      "sla_days": 3.0,
+      "author": "Delta Gate Arbiter",
+      "version": "v1.0.0",
+      "applicable_scope": "Candidate vulnerabilities",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-GATE-03A",
+          "title": "Classify Theoretical Risks as 'Needs Verification'",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-VERIF-001",
+          "passCriteria": "Vulnerabilities requiring runtime proof categorized in Section 3 without blocking pipeline.",
+          "remediationGuidance": "Verify reachability before upgrading finding to blocking status."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-GATE-03A",
+          "title": "Classify Theoretical Risks as 'Needs Verification'",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-VERIF-001",
+          "passCriteria": "Vulnerabilities requiring runtime proof categorized in Section 3 without blocking pipeline.",
+          "remediationGuidance": "Verify reachability before upgrading finding to blocking status."
+        }
+      ]
+    },
+    {
+      "id": "CHK-GATE-04",
+      "code": "CHK-GATE-04",
+      "title": "Attack Prerequisites, Exploitation Scenarios & Impact Validation",
+      "agent_name": "delta_gate_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Missing attack prerequisites or impact",
+      "module_id": "MOD-GATE",
+      "module_name": "Delta Gate Aggregator & Arbiter (GATE)",
+      "severity": "MEDIUM",
+      "enforcement": "WARNING",
+      "compliance_framework": "Sentinel Governance",
+      "standard_ref": "Gate Quality Standard \u00a74",
+      "description": "Verify that every reported finding details realistic prerequisites (network position, authentication level) and security consequence.",
+      "purpose": "Give security engineers actionable context to understand the real-world severity of the flaw.",
+      "risk_addressed": "Miscalculated risk exposure.",
+      "required_evidence": "Populated attack_scenario and impact fields in finding payload.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Sentinel Arbiter Governance Protocol",
+      "status": "ACTIVE",
+      "sla_days": 5.0,
+      "author": "Delta Gate Arbiter",
+      "version": "v1.0.0",
+      "applicable_scope": "All findings across blades",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-GATE-04A",
+          "title": "Validate Attack Scenario & Security Impact Completeness",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-IMPACT-001",
+          "passCriteria": "Finding contains non-trivial attack scenario and business impact description.",
+          "remediationGuidance": "Ensure upstream agent specifies how an adversary leverages the defect."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-GATE-04A",
+          "title": "Validate Attack Scenario & Security Impact Completeness",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-IMPACT-001",
+          "passCriteria": "Finding contains non-trivial attack scenario and business impact description.",
+          "remediationGuidance": "Ensure upstream agent specifies how an adversary leverages the defect."
+        }
+      ]
+    },
+    {
+      "id": "CHK-GATE-05",
+      "code": "CHK-GATE-05",
+      "title": "Severity & Confidence Rating Reconciliation",
+      "agent_name": "delta_gate_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Unsupported severity or confidence ratings",
+      "module_id": "MOD-GATE",
+      "module_name": "Delta Gate Aggregator & Arbiter (GATE)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "Sentinel Governance",
+      "standard_ref": "Gate Quality Standard \u00a75 / CVSS v3.1",
+      "description": "Reconcile inflated or deflated severity ratings across agents using exploitability, prerequisites, and business impact.",
+      "purpose": "Maintain an objective, standardized scoring scale across disparate scanning tools.",
+      "risk_addressed": "Inconsistent compliance scoring, Over/under-blocking of release trains.",
+      "required_evidence": "CVSS scores and severity tags verified against scoring rubrics.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Sentinel Arbiter Governance Protocol",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "Delta Gate Arbiter",
+      "version": "v1.0.0",
+      "applicable_scope": "All evaluated findings",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-GATE-05A",
+          "title": "Order Confirmed Findings Strictly: CRITICAL -> HIGH -> MED -> LOW",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-SCORE-001",
+          "passCriteria": "Section 2 confirmed findings strictly sorted by descending severity order.",
+          "remediationGuidance": "Recalculate composite CVSS score based on demonstrated impact."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-GATE-05A",
+          "title": "Order Confirmed Findings Strictly: CRITICAL -> HIGH -> MED -> LOW",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-SCORE-001",
+          "passCriteria": "Section 2 confirmed findings strictly sorted by descending severity order.",
+          "remediationGuidance": "Recalculate composite CVSS score based on demonstrated impact."
+        }
+      ]
+    },
+    {
+      "id": "CHK-GATE-06",
+      "code": "CHK-GATE-06",
+      "title": "Inter-Agent Conflicts & Runtime Verification Flagging",
+      "agent_name": "delta_gate_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Conflicts between agents and findings that need human/runtime verification",
+      "module_id": "MOD-GATE",
+      "module_name": "Delta Gate Aggregator & Arbiter (GATE)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "Sentinel Governance",
+      "standard_ref": "Gate Quality Standard \u00a76",
+      "description": "Resolve contradictions between agents (e.g. SAST flags SQLi but DAST verifies parameterized stored procedure) and route ambiguous items for human verification.",
+      "purpose": "Eliminate false controversies and ensure human experts triage edge cases.",
+      "risk_addressed": "Disputed findings stalling release deployments.",
+      "required_evidence": "Correlated evidence across multiple agents on the same code component.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Sentinel Arbiter Governance Protocol",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "Delta Gate Arbiter",
+      "version": "v1.0.0",
+      "applicable_scope": "Multi-agent corroborated findings",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-GATE-06A",
+          "title": "Isolate Unverified Multi-Blade Findings in Section 3",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-CONFLICT-001",
+          "passCriteria": "Findings with conflicting evidence tagged 'Needs Verification' with explicit human test instructions.",
+          "remediationGuidance": "Conduct manual pentest or dynamic harness run to confirm exploitability."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-GATE-06A",
+          "title": "Isolate Unverified Multi-Blade Findings in Section 3",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-CONFLICT-001",
+          "passCriteria": "Findings with conflicting evidence tagged 'Needs Verification' with explicit human test instructions.",
+          "remediationGuidance": "Conduct manual pentest or dynamic harness run to confirm exploitability."
+        }
+      ]
+    },
+    {
+      "id": "CHK-GATE-07",
+      "code": "CHK-GATE-07",
+      "title": "Checklist Coverage Auditing & Limitation Attestation",
+      "agent_name": "delta_gate_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Gaps in coverage caused by unavailable files, tools, or environment access",
+      "module_id": "MOD-GATE",
+      "module_name": "Delta Gate Aggregator & Arbiter (GATE)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "Sentinel Governance",
+      "standard_ref": "Gate Quality Standard \u00a77 / Section 5 Coverage",
+      "description": "Compile the complete category checklist audit across all 48+ categories and document limitations caused by unmounted files, missing lockfiles, or unattached live environments.",
+      "purpose": "Provide absolute transparency on what was verified, what passed, and what could not be assessed.",
+      "risk_addressed": "False sense of security due to silent coverage gaps.",
+      "required_evidence": "Tripartite audit status (Reviewed / Reported / Not assessable) and limitation statements.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Sentinel Arbiter Governance Protocol",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "Delta Gate Arbiter",
+      "version": "v1.0.0",
+      "applicable_scope": "Final attestation report compilation",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-GATE-07A",
+          "title": "Publish Comprehensive Section 5 Coverage and Limitations Attestation",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-LIMITS-001",
+          "passCriteria": "Section 5 contains full checklistAudits array and explicit limitation statements.",
+          "remediationGuidance": "Never claim unassessed components are secure; document environmental constraints."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-GATE-07A",
+          "title": "Publish Comprehensive Section 5 Coverage and Limitations Attestation",
+          "method": "AUTOMATED",
+          "ruleBinding": "GATE-LIMITS-001",
+          "passCriteria": "Section 5 contains full checklistAudits array and explicit limitation statements.",
+          "remediationGuidance": "Never claim unassessed components are secure; document environmental constraints."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-01",
+      "code": "CHK-IAC-01",
+      "title": "Publicly Accessible Storage, Databases & Admin Interfaces",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Publicly accessible storage, databases, admin panels, or services without a justified need",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "CIS AWS / CIS Kubernetes / CWE-284",
+      "description": "Audit Terraform, CloudFormation, and K8s manifests for S3 buckets with public read/write, databases with 0.0.0.0/0 ingress, or admin dashboards without SSO.",
+      "purpose": "Prevent unintended public exposure of storage buckets and internal services.",
+      "risk_addressed": "Data breach via public bucket, Unauthorized DB connection, Admin interface hijacking.",
+      "required_evidence": "Terraform resource blocks (aws_s3_bucket, google_storage_bucket) and security groups.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Cloud Security Architecture Standard \u00a71",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All cloud infrastructure definitions",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-01A",
+          "title": "Enforce Public Access Block on Cloud Storage Buckets",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-PUBLIC-001",
+          "passCriteria": "aws_s3_bucket_public_access_block configured with all four true flags.",
+          "remediationGuidance": "Enable public access block and restrict access using IAM and VPC endpoints."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-01A",
+          "title": "Enforce Public Access Block on Cloud Storage Buckets",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-PUBLIC-001",
+          "passCriteria": "aws_s3_bucket_public_access_block configured with all four true flags.",
+          "remediationGuidance": "Enable public access block and restrict access using IAM and VPC endpoints."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-02",
+      "code": "CHK-IAC-02",
+      "title": "Overly Broad IAM Roles, Permissions & Service Accounts",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Overly broad IAM roles, permissions, trust policies, or service accounts",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "Least Privilege Principle / CWE-732",
+      "description": "Inspect IAM policy documents for wildcard actions (*:*), administrator access assignments, or excessive trust relationships.",
+      "purpose": "Enforce least privilege across cloud roles and workloads.",
+      "risk_addressed": "Lateral movement, Full cloud account takeover via compromised container.",
+      "required_evidence": "IAM policy JSON documents, Terraform aws_iam_policy resources.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "CISO Cloud IAM Governance Policy",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Cloud IAM policies and service account bindings",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-02A",
+          "title": "Prohibit Wildcard Action (*:*) in IAM Statements",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-IAM-001",
+          "passCriteria": "Zero IAM policies containing Action: '*' or Resource: '*'.",
+          "remediationGuidance": "Specify explicit API actions and bind to specific resource ARNs."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-02A",
+          "title": "Prohibit Wildcard Action (*:*) in IAM Statements",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-IAM-001",
+          "passCriteria": "Zero IAM policies containing Action: '*' or Resource: '*'.",
+          "remediationGuidance": "Specify explicit API actions and bind to specific resource ARNs."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-03",
+      "code": "CHK-IAC-03",
+      "title": "Missing Network Segmentation & Broad Security Group CIDRs",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Missing network segmentation or security-group/firewall restrictions",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "CIS Network Architecture / PCI DSS Req 1",
+      "description": "Identify security groups, firewall rules, or Kubernetes NetworkPolicies allowing unrestricted ingress (0.0.0.0/0) on sensitive ports (SSH 22, RDP 3389, DB 5432/3306).",
+      "purpose": "Enforce network perimeter boundaries and internal microservice isolation.",
+      "risk_addressed": "Direct database exposure, Unrestricted port scanning, Lateral movement.",
+      "required_evidence": "Security group ingress rules, NetworkPolicy definitions.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Network Security Perimeter Policy \u00a72",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "VPC, Subnet, and Security Group configurations",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-03A",
+          "title": "Restrict Ingress CIDRs on Management & Database Ports",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-NET-001",
+          "passCriteria": "Ports 22, 3389, 5432, 3306 restricted to corporate VPN or internal CIDR blocks.",
+          "remediationGuidance": "Delete 0.0.0.0/0 ingress and enforce ingress through bastion hosts or AWS SSM."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-03A",
+          "title": "Restrict Ingress CIDRs on Management & Database Ports",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-NET-001",
+          "passCriteria": "Ports 22, 3389, 5432, 3306 restricted to corporate VPN or internal CIDR blocks.",
+          "remediationGuidance": "Delete 0.0.0.0/0 ingress and enforce ingress through bastion hosts or AWS SSM."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-04",
+      "code": "CHK-IAC-04",
+      "title": "Missing Encryption at Rest & Unsafe TLS Configuration",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Missing encryption or unsafe TLS configuration where supported by configuration",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "Data Protection at Rest & in Transit / CWE-311",
+      "description": "Verify that cloud storage volumes (EBS, S3, RDS) have KMS encryption enabled, and load balancers enforce TLS 1.2+ with modern cipher suites.",
+      "purpose": "Protect data confidentiality at rest and across ingress network links.",
+      "risk_addressed": "Data exposure on stolen media, Eavesdropping via weak TLS.",
+      "required_evidence": "Terraform storage encryption flags (encrypted = true, kms_key_id) and ALB SSL policies.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Data Protection & Encryption Policy \u00a73",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Storage volumes, databases, and ingress gateways",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-04A",
+          "title": "Enforce KMS Customer Managed Encryption on Persistent Volumes",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-ENCRYPT-001",
+          "passCriteria": "All EBS, RDS, and S3 resources specify server_side_encryption with KMS.",
+          "remediationGuidance": "Enable encryption by default on AWS account and specify KMS key."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-04A",
+          "title": "Enforce KMS Customer Managed Encryption on Persistent Volumes",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-ENCRYPT-001",
+          "passCriteria": "All EBS, RDS, and S3 resources specify server_side_encryption with KMS.",
+          "remediationGuidance": "Enable encryption by default on AWS account and specify KMS key."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-05",
+      "code": "CHK-IAC-05",
+      "title": "Containers Running as Root, Privileged Mode & Socket Mounts",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Containers running as root, privileged containers, excessive capabilities, or host/Docker socket mounts",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "CIS Docker / CIS Kubernetes 5.2.1 / CWE-250",
+      "description": "Inspect Kubernetes Pod specs and Dockerfiles for root user execution, privileged: true, added capabilities (CAP_SYS_ADMIN), or /var/run/docker.sock mounts.",
+      "purpose": "Prevent container breakout attacks that compromise the underlying host node.",
+      "risk_addressed": "Container breakout, Host root takeover, Cluster compromise.",
+      "required_evidence": "Dockerfile USER instructions and Kubernetes securityContext definitions.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Container Security Hardening Standard \u00a71",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All Dockerfiles & Kubernetes workloads",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-05A",
+          "title": "Enforce runAsNonRoot: true & readOnlyRootFilesystem",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-ROOT-001",
+          "passCriteria": "Pod securityContext sets runAsNonRoot: true, privileged: false, and drops ALL capabilities.",
+          "remediationGuidance": "Create non-root user in Dockerfile and configure securityContext in Pod spec."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-05A",
+          "title": "Enforce runAsNonRoot: true & readOnlyRootFilesystem",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-ROOT-001",
+          "passCriteria": "Pod securityContext sets runAsNonRoot: true, privileged: false, and drops ALL capabilities.",
+          "remediationGuidance": "Create non-root user in Dockerfile and configure securityContext in Pod spec."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-06",
+      "code": "CHK-IAC-06",
+      "title": "Kubernetes Unsafe Security Contexts & Overly Broad RBAC",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Kubernetes workloads with unsafe security contexts, broad RBAC, or exposed services",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "CIS Kubernetes Benchmark \u00a75",
+      "description": "Review ClusterRole and RoleBinding manifests for cluster-admin bindings, secrets verbs, or hostNetwork: true in Pod specifications.",
+      "purpose": "Constrain Kubernetes service account privileges to required operations.",
+      "risk_addressed": "Cluster-wide privilege escalation, Secret harvesting from etcd.",
+      "required_evidence": "Kubernetes RBAC YAML files (Role, ClusterRole, RoleBinding).",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Kubernetes Cluster Hardening Directive",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Kubernetes cluster configurations",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-06A",
+          "title": "Prohibit Default Service Account Auto-Mount & Cluster-Admin Roles",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-RBAC-001",
+          "passCriteria": "automountServiceAccountToken: false on default accounts; no wildcard RBAC rules.",
+          "remediationGuidance": "Define discrete ServiceAccounts with tightly scoped namespace Roles."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-06A",
+          "title": "Prohibit Default Service Account Auto-Mount & Cluster-Admin Roles",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-RBAC-001",
+          "passCriteria": "automountServiceAccountToken: false on default accounts; no wildcard RBAC rules.",
+          "remediationGuidance": "Define discrete ServiceAccounts with tightly scoped namespace Roles."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-07",
+      "code": "CHK-IAC-07",
+      "title": "Hardcoded Secrets in Infrastructure & Deployment Manifests",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Hard-coded secrets in infrastructure or deployment files",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "CWE-798 / Terraform Secret Exposure",
+      "description": "Check for plaintext passwords in terraform.tfvars, inline database passwords in rds_instance blocks, or base64 secrets in K8s YAML.",
+      "purpose": "Keep infrastructure templates completely free of static credentials.",
+      "risk_addressed": "Database credential leakage via git repositories.",
+      "required_evidence": "Terraform variables and Kubernetes Secret manifests.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "IaC Secrets Management Directive \u00a72",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All infrastructure code",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-07A",
+          "title": "Use Dynamic Secrets or SSM/Vault References in HCL",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-SECRET-001",
+          "passCriteria": "Zero plaintext passwords in *.tf files; database passwords sourced from AWS Secrets Manager.",
+          "remediationGuidance": "Reference secrets via data aws_secretsmanager_secret or manage_master_user_password."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-07A",
+          "title": "Use Dynamic Secrets or SSM/Vault References in HCL",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-SECRET-001",
+          "passCriteria": "Zero plaintext passwords in *.tf files; database passwords sourced from AWS Secrets Manager.",
+          "remediationGuidance": "Reference secrets via data aws_secretsmanager_secret or manage_master_user_password."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-08",
+      "code": "CHK-IAC-08",
+      "title": "Mutable, Untrusted or Unpinned Container Images",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Mutable, untrusted, or unpinned container images and CI actions",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "CIS Docker Benchmark / SLSA Level 2",
+      "description": "Identify image tags using :latest or mutable version tags without cryptographic digest pinning (sha256:...).",
+      "purpose": "Ensure container deployments are immutable, verifiable, and protected against image tampering.",
+      "risk_addressed": "Image drift, Upstream container registry poisoning.",
+      "required_evidence": "Deployment pod specs and Dockerfile FROM statements.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Container Deployment Best Practices",
+      "status": "ACTIVE",
+      "sla_days": 3.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Kubernetes deployments & container images",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-08A",
+          "title": "Pin Container Images to Immutable SHA256 Digests",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-IMAGE-001",
+          "passCriteria": "Container image references include @sha256:<digest>; no :latest tags.",
+          "remediationGuidance": "Configure image deployment automation to append sha256 digests."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-08A",
+          "title": "Pin Container Images to Immutable SHA256 Digests",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-IMAGE-001",
+          "passCriteria": "Container image references include @sha256:<digest>; no :latest tags.",
+          "remediationGuidance": "Configure image deployment automation to append sha256 digests."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-09",
+      "code": "CHK-IAC-09",
+      "title": "Insecure Defaults, Management Ports & Insecure Admin Routes",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Risky defaults, debug settings, exposed management ports, or insecure health/admin routes",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "MEDIUM",
+      "enforcement": "WARNING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "Server Hardening / CWE-16",
+      "description": "Audit deployment configs for debug: true flags, exposed Docker daemon TCP (2375), unauthenticated health endpoints leaking environment variables.",
+      "purpose": "Harden running container environments against discovery probes.",
+      "risk_addressed": "Host takeover via unauthenticated Docker daemon, System reconnaissance.",
+      "required_evidence": "Environment variables and container port mappings.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Infrastructure Hardening Standard \u00a74",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Docker and Kubernetes service specifications",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-09A",
+          "title": "Disable Unnecessary Container Port Mappings",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-PORTS-001",
+          "passCriteria": "Only application HTTP/HTTPS ports mapped; management ports bound to localhost only.",
+          "remediationGuidance": "Remove hostPort mappings and route traffic through ingress controllers."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-09A",
+          "title": "Disable Unnecessary Container Port Mappings",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-PORTS-001",
+          "passCriteria": "Only application HTTP/HTTPS ports mapped; management ports bound to localhost only.",
+          "remediationGuidance": "Remove hostPort mappings and route traffic through ingress controllers."
+        }
+      ]
+    },
+    {
+      "id": "CHK-IAC-10",
+      "code": "CHK-IAC-10",
+      "title": "Missing Resource Limits & Cluster Quota Protection",
+      "agent_name": "iac_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Missing resource limits or other controls where absence creates supportable risk",
+      "module_id": "MOD-IAC",
+      "module_name": "Cloud & Infrastructure as Code (IaC)",
+      "severity": "MEDIUM",
+      "enforcement": "WARNING",
+      "compliance_framework": "CIS Benchmark",
+      "standard_ref": "Kubernetes Resource Management / CWE-400",
+      "description": "Inspect Pod specifications for missing CPU and memory requests and limits that permit rogue containers to starve neighbor workloads.",
+      "purpose": "Prevent noisy-neighbor DoS and cluster node OOM crashes.",
+      "risk_addressed": "Cluster node denial of service, Resource exhaustion.",
+      "required_evidence": "Kubernetes container resources blocks (requests and limits).",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Cluster Capacity Governance Standard",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "IaC Infrastructure Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All Kubernetes workload manifests",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-IAC-10A",
+          "title": "Define CPU and Memory Requests and Limits for All Containers",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-LIMITS-001",
+          "passCriteria": "Container specs define both resources.requests and resources.limits.",
+          "remediationGuidance": "Set memory and CPU limits calibrated to workload benchmarks."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-IAC-10A",
+          "title": "Define CPU and Memory Requests and Limits for All Containers",
+          "method": "AUTOMATED",
+          "ruleBinding": "IAC-LIMITS-001",
+          "passCriteria": "Container specs define both resources.requests and resources.limits.",
+          "remediationGuidance": "Set memory and CPU limits calibrated to workload benchmarks."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-01",
+      "code": "CHK-SAST-01",
+      "title": "Injection Flaws (SQL, NoSQL, OS Command, Template, Code)",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Injection",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A03:2021-Injection / CWE-89, CWE-78, CWE-94",
+      "description": "Examine code for SQL/NoSQL, OS command, LDAP, XPath, template, code, and expression-language injection by tracing untrusted input directly to execution sinks.",
+      "purpose": "Prevent attackers from executing arbitrary database queries, operating system commands, or server-side scripts.",
+      "risk_addressed": "Remote Code Execution (RCE), Database compromise, Data exfiltration, Unauthorized command execution.",
+      "required_evidence": "Source code routes, controllers, DB query builders, and template rendering functions demonstrating tainted input flow.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Secure Coding Practices \u00a75 & CISO Directive 3.1",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All backend services & API controllers",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-01A",
+          "title": "Enforce Parameterized Queries / ORM Prepared Statements",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-SQLI-001",
+          "passCriteria": "Zero string concatenation or format string interpolation in SQL/NoSQL queries.",
+          "remediationGuidance": "Use parameterized queries or ORM abstractions (e.g. SQLAlchemy bindparams, Sequelize replacement)."
+        },
+        {
+          "id": "CTRL-SAST-01B",
+          "title": "Prohibit Shell Execution with Untrusted Arguments",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-CMDI-001",
+          "passCriteria": "Zero usage of system(), exec(), popen(), or shell=True with user-provided arguments.",
+          "remediationGuidance": "Use subprocess.run with argument arrays and shell=False, or native platform APIs."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-01A",
+          "title": "Enforce Parameterized Queries / ORM Prepared Statements",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-SQLI-001",
+          "passCriteria": "Zero string concatenation or format string interpolation in SQL/NoSQL queries.",
+          "remediationGuidance": "Use parameterized queries or ORM abstractions (e.g. SQLAlchemy bindparams, Sequelize replacement)."
+        },
+        {
+          "id": "CTRL-SAST-01B",
+          "title": "Prohibit Shell Execution with Untrusted Arguments",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-CMDI-001",
+          "passCriteria": "Zero usage of system(), exec(), popen(), or shell=True with user-provided arguments.",
+          "remediationGuidance": "Use subprocess.run with argument arrays and shell=False, or native platform APIs."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-02",
+      "code": "CHK-SAST-02",
+      "title": "Access-Control Flaws (IDOR, BOLA, Privilege Escalation)",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Access-control flaws",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A01:2021-Broken Access Control / CWE-639, CWE-284",
+      "description": "Check for missing access checks, IDOR/BOLA, privilege escalation, tenant isolation failures, and trusting client-side role or permission values.",
+      "purpose": "Ensure authorization is strictly enforced at the trusted service layer for every object and function request.",
+      "risk_addressed": "Horizontal/vertical privilege escalation, Tenant boundary breach, Unauthorized record modification.",
+      "required_evidence": "Controllers, authorization middleware, tenancy filters, and data-access layer code.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "CISO InfoSec Access Policy \u00a74",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Multi-tenant and multi-role APIs",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-02A",
+          "title": "Server-Side Ownership Verification on Object Access",
+          "method": "HYBRID",
+          "ruleBinding": "SAST-AC-001",
+          "passCriteria": "All resource lookups query by both resource_id AND current_tenant_id/current_user_id.",
+          "remediationGuidance": "Inject current authenticated principal context into DB query filters."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-02A",
+          "title": "Server-Side Ownership Verification on Object Access",
+          "method": "HYBRID",
+          "ruleBinding": "SAST-AC-001",
+          "passCriteria": "All resource lookups query by both resource_id AND current_tenant_id/current_user_id.",
+          "remediationGuidance": "Inject current authenticated principal context into DB query filters."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-03",
+      "code": "CHK-SAST-03",
+      "title": "Authentication & Session Flaws (Weak Passwords, Insecure Tokens)",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Authentication and session flaws",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A07:2021-Identification & Auth Failures / CWE-287, CWE-384",
+      "description": "Examine code for weak password handling, unsafe token validation, session fixation, missing expiration, or insecure reset flows.",
+      "purpose": "Guarantee identity integrity and session confidentiality across all user flows.",
+      "risk_addressed": "Credential stuffing, Session hijacking, Replay attacks, Account takeover.",
+      "required_evidence": "Authentication handlers, password reset services, token verification functions.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "NIST SP 800-63B Authentication Guidelines",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Auth and Identity microservices",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-03A",
+          "title": "Adaptive Password Hashing (Argon2id, bcrypt, PBKDF2)",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-AUTH-001",
+          "passCriteria": "Zero usage of MD5, SHA1, or plain SHA256 for password verification.",
+          "remediationGuidance": "Use Argon2id or bcrypt with work factor >= 12."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-03A",
+          "title": "Adaptive Password Hashing (Argon2id, bcrypt, PBKDF2)",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-AUTH-001",
+          "passCriteria": "Zero usage of MD5, SHA1, or plain SHA256 for password verification.",
+          "remediationGuidance": "Use Argon2id or bcrypt with work factor >= 12."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-04",
+      "code": "CHK-SAST-04",
+      "title": "Cross-Site Scripting (XSS) & Unsafe DOM Rendering",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Cross-site scripting (XSS)",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A03:2021-Injection / CWE-79",
+      "description": "Audit templates and frontend code for unsafe HTML/DOM rendering, untrusted data passed to dangerous sinks, and unsafe URL schemes.",
+      "purpose": "Prevent execution of unauthorized malicious scripts within victim browser sessions.",
+      "risk_addressed": "Session cookie theft, DOM hijacking, UI redressing, Client-side malware injection.",
+      "required_evidence": "Frontend JSX/HTML templates, innerHTML usages, bypassSecurityTrustHtml calls.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP XSS Prevention Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 3.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Web applications & UI frontends",
+      "applicable_project_type_ids": [
+        "PRJTYP-SPA",
+        "PRJTYP-MICRO"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-04A",
+          "title": "Context-Aware Context Encoding & DOM Sanitization",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-XSS-001",
+          "passCriteria": "Zero unescaped user inputs rendered via dangerouslySetInnerHTML or innerHTML.",
+          "remediationGuidance": "Sanitize inputs with DOMPurify or use framework native data binding."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-04A",
+          "title": "Context-Aware Context Encoding & DOM Sanitization",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-XSS-001",
+          "passCriteria": "Zero unescaped user inputs rendered via dangerouslySetInnerHTML or innerHTML.",
+          "remediationGuidance": "Sanitize inputs with DOMPurify or use framework native data binding."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-05",
+      "code": "CHK-SAST-05",
+      "title": "Cross-Site Request Forgery (CSRF) Defenses",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "CSRF",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A01:2021-Broken Access Control / CWE-352",
+      "description": "Review state-changing browser requests relying on cookies to ensure appropriate CSRF tokens or SameSite cookie defenses are enforced.",
+      "purpose": "Prevent unauthorized actions submitted on behalf of authenticated users.",
+      "risk_addressed": "Unwanted funds transfer, Unauthorized state mutation, Account settings alteration.",
+      "required_evidence": "Middleware configuration, anti-CSRF token verification, cookie SameSite flags.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP CSRF Prevention Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Cookie-authenticated web applications",
+      "applicable_project_type_ids": [
+        "PRJTYP-SPA",
+        "PRJTYP-MICRO"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-05A",
+          "title": "Enforce Anti-CSRF Token Validation on POST/PUT/DELETE",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-CSRF-001",
+          "passCriteria": "Synchronizer token pattern or SameSite=Strict cookies active on all mutative routes.",
+          "remediationGuidance": "Enable csurf middleware or configure SameSite=Lax/Strict on session cookies."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-05A",
+          "title": "Enforce Anti-CSRF Token Validation on POST/PUT/DELETE",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-CSRF-001",
+          "passCriteria": "Synchronizer token pattern or SameSite=Strict cookies active on all mutative routes.",
+          "remediationGuidance": "Enable csurf middleware or configure SameSite=Lax/Strict on session cookies."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-06",
+      "code": "CHK-SAST-06",
+      "title": "Server-Side Request Forgery (SSRF) & URL Handling",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "SSRF and URL handling",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A10:2021-SSRF / CWE-918",
+      "description": "Identify user-controlled URLs, redirects, webhook targets, or server-side fetches without adequate IP/domain restrictions.",
+      "purpose": "Block attackers from manipulating internal servers into scanning or querying private intranet resources.",
+      "risk_addressed": "Cloud metadata exfiltration (169.254.169.254), Internal service scanning, Firewalled API access.",
+      "required_evidence": "HTTP client call sites (requests, urllib, axios, fetch) taking dynamic user input.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP SSRF Prevention Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Webhook handlers & URL scraping services",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-06A",
+          "title": "Enforce Domain Allowlisting & RFC1918 Private IP Blocking",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-SSRF-001",
+          "passCriteria": "Outbound requests resolve target IP and reject 127.0.0.1, 10.0.0.0/8, 169.254.169.254.",
+          "remediationGuidance": "Use a dedicated egress proxy or validate resolved IP addresses before establishing TCP connection."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-06A",
+          "title": "Enforce Domain Allowlisting & RFC1918 Private IP Blocking",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-SSRF-001",
+          "passCriteria": "Outbound requests resolve target IP and reject 127.0.0.1, 10.0.0.0/8, 169.254.169.254.",
+          "remediationGuidance": "Use a dedicated egress proxy or validate resolved IP addresses before establishing TCP connection."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-07",
+      "code": "CHK-SAST-07",
+      "title": "File & Path Handling (Path Traversal, Unsafe Extraction)",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "File and path handling",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A01:2021-Broken Access Control / CWE-22, CWE-434",
+      "description": "Inspect code for path traversal, unsafe uploads, unsafe zip/tar extraction (Zip Slip), temporary-file issues, and exposed local files.",
+      "purpose": "Prevent file system tampering, arbitrary file overwrites, and unauthorized file reading.",
+      "risk_addressed": "Arbitrary file read (/etc/passwd), Remote code execution via upload, Zip Slip overwrite.",
+      "required_evidence": "File upload endpoints, archive extraction logic, dynamic filepath concatenation.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP File Upload Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "File management and document ingestion services",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-07A",
+          "title": "Validate Canonical Path & Restrict Storage to Isolated Buckets",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-PATH-001",
+          "passCriteria": "Resolved path starts with target base directory; file names sanitized with secure_filename().",
+          "remediationGuidance": "Store uploaded files in object storage (S3/GCS) with randomly generated UUID keys."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-07A",
+          "title": "Validate Canonical Path & Restrict Storage to Isolated Buckets",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-PATH-001",
+          "passCriteria": "Resolved path starts with target base directory; file names sanitized with secure_filename().",
+          "remediationGuidance": "Store uploaded files in object storage (S3/GCS) with randomly generated UUID keys."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-08",
+      "code": "CHK-SAST-08",
+      "title": "Unsafe Deserialization & Parser Vulnerabilities",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Unsafe deserialization and parsing",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A08:2021-Software & Data Integrity Failures / CWE-502",
+      "description": "Scan for untrusted input passed to dangerous object deserializers (pickle, yaml.load, Java ObjectInputStream) or vulnerable XML parsers (XXE).",
+      "purpose": "Eliminate arbitrary object instantiation leading to immediate code execution.",
+      "risk_addressed": "Remote Code Execution (RCE), Denial of Service, XML External Entity (XXE) injection.",
+      "required_evidence": "Serialization call sites, message queue consumers, XML parsing code.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Deserialization Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "RPC, message consumers, and data ingestion",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-08A",
+          "title": "Prohibit Insecure Object Deserializers",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-DESER-001",
+          "passCriteria": "Zero usage of pickle.loads(), yaml.load() without SafeLoader, or Java readObject() on untrusted streams.",
+          "remediationGuidance": "Use pure data serialization formats (JSON, Protocol Buffers) with strict schema validation."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-08A",
+          "title": "Prohibit Insecure Object Deserializers",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-DESER-001",
+          "passCriteria": "Zero usage of pickle.loads(), yaml.load() without SafeLoader, or Java readObject() on untrusted streams.",
+          "remediationGuidance": "Use pure data serialization formats (JSON, Protocol Buffers) with strict schema validation."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-09",
+      "code": "CHK-SAST-09",
+      "title": "Cryptographic Failures & Weak Randomness",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Cryptographic failures",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A02:2021-Cryptographic Failures / CWE-327, CWE-330",
+      "description": "Review cryptographic operations for weak algorithms (DES, RC4), insecure modes (ECB), hard-coded keys, weak PRNGs (random.random), or fast hashes.",
+      "purpose": "Ensure cryptographic confidentiality and integrity meet industry standards.",
+      "risk_addressed": "Ciphertext decryption, Token predictability, Data integrity compromise.",
+      "required_evidence": "Encryption functions, key initialization, randomness sources, hashing utilities.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Cryptographic Storage Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Data protection and crypto routines",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-09A",
+          "title": "Enforce Strong Authenticated Encryption & Cryptographic PRNG",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-CRYPTO-001",
+          "passCriteria": "Use AES-GCM or ChaCha20-Poly1305 with keys derived from CSPRNG (os.urandom / crypto.randomBytes).",
+          "remediationGuidance": "Migrate to AES-256-GCM and utilize platform cryptographic random generators."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-09A",
+          "title": "Enforce Strong Authenticated Encryption & Cryptographic PRNG",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-CRYPTO-001",
+          "passCriteria": "Use AES-GCM or ChaCha20-Poly1305 with keys derived from CSPRNG (os.urandom / crypto.randomBytes).",
+          "remediationGuidance": "Migrate to AES-256-GCM and utilize platform cryptographic random generators."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-10",
+      "code": "CHK-SAST-10",
+      "title": "Sensitive-Data Exposure in Logs, Errors & Debug Endpoints",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Sensitive-data exposure",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A04:2021-Insecure Design / CWE-200, CWE-532",
+      "description": "Examine code for secrets, PII, payment cards, or personal data printed in HTTP responses, error messages, server logs, or debug endpoints.",
+      "purpose": "Prevent unauthorized data harvesting from observability platforms and log aggregators.",
+      "risk_addressed": "Privacy violation, Regulatory non-compliance (GDPR/PCI), Credential leakage via log monitoring.",
+      "required_evidence": "Logging statements, exception handlers, debug route definitions.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Logging Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 5.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All services with logging and error reporting",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-10A",
+          "title": "Implement Automatic Log Masking for Sensitive Fields",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-LOG-001",
+          "passCriteria": "Passwords, auth headers, and PANs automatically sanitized prior to log output.",
+          "remediationGuidance": "Use log redaction filters and disable debug mode in staging/production builds."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-10A",
+          "title": "Implement Automatic Log Masking for Sensitive Fields",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-LOG-001",
+          "passCriteria": "Passwords, auth headers, and PANs automatically sanitized prior to log output.",
+          "remediationGuidance": "Use log redaction filters and disable debug mode in staging/production builds."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-11",
+      "code": "CHK-SAST-11",
+      "title": "Business-Logic Flaws, Race Conditions & Denial of Service",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Business-logic and resource issues",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "MEDIUM",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A04:2021-Insecure Design / CWE-362, CWE-400",
+      "description": "Audit business logic for bypassable workflow checks, time-of-check to time-of-use (TOCTOU) race conditions, missing transaction locks, and DoS paths.",
+      "purpose": "Ensure business state transitions cannot be cheated or crashed through concurrency abuse.",
+      "risk_addressed": "Financial balance duplication, Coupon reuse, Unbounded resource exhaustion (CPU/RAM).",
+      "required_evidence": "Transaction workflows, payment/order processing, atomic database locking.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Business Logic Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Transaction and checkout workflows",
+      "applicable_project_type_ids": [
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-11A",
+          "title": "Enforce Distributed Locks / DB Row Level Locks in Critical Workflows",
+          "method": "HYBRID",
+          "ruleBinding": "SAST-LOGIC-001",
+          "passCriteria": "Database transactions use SELECT FOR UPDATE or Redis Redlock on state mutations.",
+          "remediationGuidance": "Wrap balance checks and inventory decrements inside atomic serializable transactions."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-11A",
+          "title": "Enforce Distributed Locks / DB Row Level Locks in Critical Workflows",
+          "method": "HYBRID",
+          "ruleBinding": "SAST-LOGIC-001",
+          "passCriteria": "Database transactions use SELECT FOR UPDATE or Redis Redlock on state mutations.",
+          "remediationGuidance": "Wrap balance checks and inventory decrements inside atomic serializable transactions."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SAST-12",
+      "code": "CHK-SAST-12",
+      "title": "Improper Error Handling & Fail-Open Behavior",
+      "agent_name": "sast_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Error handling",
+      "module_id": "MOD-SAST",
+      "module_name": "Static Application Security Testing (SAST)",
+      "severity": "MEDIUM",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A05:2021-Security Misconfiguration / CWE-209, CWE-755",
+      "description": "Check for stack trace disclosures in HTTP responses, fail-open access decisions, or security checks skipped after caught exceptions.",
+      "purpose": "Guarantee that exceptions always fail-securely without leaking internal system state.",
+      "risk_addressed": "Information leakage, Security control bypass via intentional crash.",
+      "required_evidence": "Global exception middleware, try/catch blocks protecting security checks.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Error Handling Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "SAST Security Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All application services",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SAST-12A",
+          "title": "Fail-Secure Access Decisions & Generic Error Responses",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-ERR-001",
+          "passCriteria": "Default catch blocks deny access; client responses return generic error IDs without raw traces.",
+          "remediationGuidance": "Log detailed exceptions internally with correlation IDs and return clean client payloads."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SAST-12A",
+          "title": "Fail-Secure Access Decisions & Generic Error Responses",
+          "method": "AUTOMATED",
+          "ruleBinding": "SAST-ERR-001",
+          "passCriteria": "Default catch blocks deny access; client responses return generic error IDs without raw traces.",
+          "remediationGuidance": "Log detailed exceptions internally with correlation IDs and return clean client payloads."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SCA-01",
+      "code": "CHK-SCA-01",
+      "title": "Known Vulnerable Direct & Transitive Dependencies",
+      "agent_name": "sca_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Known vulnerable direct and transitive dependency versions",
+      "module_id": "MOD-SCA",
+      "module_name": "Software Composition Analysis (SCA)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A06:2021-Vulnerable & Outdated Components / CVE Databases",
+      "description": "Identify known vulnerable direct and transitive dependency versions matched against NVD, GitHub Advisory Database, and vendor feeds.",
+      "purpose": "Prevent exploitation of public zero-days and known vulnerabilities in imported libraries.",
+      "risk_addressed": "Third-party RCE, Prototype pollution, Denial of Service via vulnerable library.",
+      "required_evidence": "Dependency manifests (package.json, requirements.txt, pom.xml) and resolved lockfiles.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OpenSSF Scorecard & CISO Supply Chain Standard \u00a72",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "SCA Supply Chain Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All software builds & repository packages",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SCA-01A",
+          "title": "Block Dependencies with Published Critical/High CVEs",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-VULN-001",
+          "passCriteria": "Zero packages with unpatched CVSS >= 7.0 without approved exception.",
+          "remediationGuidance": "Upgrade affected package in manifest and regenerate lockfile."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SCA-01A",
+          "title": "Block Dependencies with Published Critical/High CVEs",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-VULN-001",
+          "passCriteria": "Zero packages with unpatched CVSS >= 7.0 without approved exception.",
+          "remediationGuidance": "Upgrade affected package in manifest and regenerate lockfile."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SCA-02",
+      "code": "CHK-SCA-02",
+      "title": "Reachable & Enabled Vulnerable Code Analysis",
+      "agent_name": "sca_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Reachable or enabled vulnerable code in this application",
+      "module_id": "MOD-SCA",
+      "module_name": "Software Composition Analysis (SCA)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A06:2021-Vulnerable & Outdated Components / Call-Graph Analysis",
+      "description": "Determine whether vulnerable library functions are reachable or enabled in this application, prioritizing actionable exploit paths over dead code.",
+      "purpose": "Focus remediation on realistically exploitable supply chain risks.",
+      "risk_addressed": "Exploitable library code paths in production execution.",
+      "required_evidence": "Source code import statements, call graphs, and configuration flags toggling library features.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Dependency-Check Guidance",
+      "status": "ACTIVE",
+      "sla_days": 3.0,
+      "author": "SCA Supply Chain Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Applications with identified CVE dependencies",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SCA-02A",
+          "title": "Verify Call Graph Reachability of Vulnerable Symbols",
+          "method": "HYBRID",
+          "ruleBinding": "SCA-REACH-001",
+          "passCriteria": "Document whether vulnerable function symbols are invoked by application code.",
+          "remediationGuidance": "Refactor application code to avoid calling deprecated/vulnerable functions or patch library."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SCA-02A",
+          "title": "Verify Call Graph Reachability of Vulnerable Symbols",
+          "method": "HYBRID",
+          "ruleBinding": "SCA-REACH-001",
+          "passCriteria": "Document whether vulnerable function symbols are invoked by application code.",
+          "remediationGuidance": "Refactor application code to avoid calling deprecated/vulnerable functions or patch library."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SCA-03",
+      "code": "CHK-SCA-03",
+      "title": "End-of-Life (EOL) & Unsupported Package Detection",
+      "agent_name": "sca_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "End-of-life or unsupported packages with concrete security consequence",
+      "module_id": "MOD-SCA",
+      "module_name": "Software Composition Analysis (SCA)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A06:2021-Vulnerable & Outdated Components / Lifecycle Policies",
+      "description": "Flag packages that have reached end-of-life or are abandoned by maintainers, where security patches are no longer provided.",
+      "purpose": "Prevent technical debt and unpatchable zero-day vulnerabilities in abandoned libraries.",
+      "risk_addressed": "Unpatchable security flaws, Lack of upstream support, Incompatibility with modern crypto.",
+      "required_evidence": "Package versions compared against upstream release lifecycles.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Enterprise Architecture Lifecycle Policy",
+      "status": "ACTIVE",
+      "sla_days": 14.0,
+      "author": "SCA Supply Chain Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All software dependencies",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SCA-03A",
+          "title": "Migrate EOL Packages to Actively Maintained Alternatives",
+          "method": "MANUAL",
+          "ruleBinding": "SCA-EOL-001",
+          "passCriteria": "Zero runtime dependencies running on unsupported major versions.",
+          "remediationGuidance": "Replace deprecated packages with active community-maintained forks or standard libraries."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SCA-03A",
+          "title": "Migrate EOL Packages to Actively Maintained Alternatives",
+          "method": "MANUAL",
+          "ruleBinding": "SCA-EOL-001",
+          "passCriteria": "Zero runtime dependencies running on unsupported major versions.",
+          "remediationGuidance": "Replace deprecated packages with active community-maintained forks or standard libraries."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SCA-04",
+      "code": "CHK-SCA-04",
+      "title": "Unpinned or Overly Broad Version Range Enforcement",
+      "agent_name": "sca_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Unpinned or overly broad version ranges",
+      "module_id": "MOD-SCA",
+      "module_name": "Software Composition Analysis (SCA)",
+      "severity": "MEDIUM",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "OpenSSF Supply Chain Integrity / SLSA Level 2",
+      "description": "Inspect manifests for unpinned wildcards (*, latest, >=) that allow automated pull of untested upstream packages.",
+      "purpose": "Guarantee build determinism and protect against accidental ingestion of malicious patch updates.",
+      "risk_addressed": "Non-reproducible builds, Surprise breaking changes, Malicious package updates.",
+      "required_evidence": "Package manifests declaring dependencies.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "SLSA Build Integrity Standards",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "SCA Supply Chain Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Package manifests",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SCA-04A",
+          "title": "Pin Exact Versions or Tilde/Caret Conservative Ranges",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-UNPIN-001",
+          "passCriteria": "No unconstrained * or > wildcards in dependency definitions.",
+          "remediationGuidance": "Pin exact versions and manage updates through controlled dependency review bots."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SCA-04A",
+          "title": "Pin Exact Versions or Tilde/Caret Conservative Ranges",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-UNPIN-001",
+          "passCriteria": "No unconstrained * or > wildcards in dependency definitions.",
+          "remediationGuidance": "Pin exact versions and manage updates through controlled dependency review bots."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SCA-05",
+      "code": "CHK-SCA-05",
+      "title": "Conflicting & Duplicate Dependency Resolution",
+      "agent_name": "sca_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Conflicting or duplicate versions that may affect which code runs",
+      "module_id": "MOD-SCA",
+      "module_name": "Software Composition Analysis (SCA)",
+      "severity": "LOW",
+      "enforcement": "INFORMATIONAL",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "Software Quality & Build Determinism",
+      "description": "Identify multiple competing versions of the same dependency across modules that cause nondeterministic runtime behavior.",
+      "purpose": "Ensure consistent library behavior and reduce attack surface.",
+      "risk_addressed": "Unexpected runtime shadow loading, Bloated bundle sizes.",
+      "required_evidence": "Resolved dependency tree from lockfiles.",
+      "default_selected": false,
+      "selected": false,
+      "owner_policy_source": "Build Optimization Best Practices",
+      "status": "ACTIVE",
+      "sla_days": 30.0,
+      "author": "SCA Supply Chain Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Monorepos & complex dependency trees",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SCA-05A",
+          "title": "Deduplicate Shared Transitive Packages",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-DEDUP-001",
+          "passCriteria": "Deduplicate packages using npm dedupe or gradle dependency constraints.",
+          "remediationGuidance": "Harmonize version specifications across sub-modules."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SCA-05A",
+          "title": "Deduplicate Shared Transitive Packages",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-DEDUP-001",
+          "passCriteria": "Deduplicate packages using npm dedupe or gradle dependency constraints.",
+          "remediationGuidance": "Harmonize version specifications across sub-modules."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SCA-06",
+      "code": "CHK-SCA-06",
+      "title": "Suspicious Package Sources & Dependency Confusion",
+      "agent_name": "sca_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Suspicious package sources, dependency confusion risks, or unsafe install scripts",
+      "module_id": "MOD-SCA",
+      "module_name": "Software Composition Analysis (SCA)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "Dependency Confusion / CWE-829",
+      "description": "Check for internal private packages vulnerable to public namespace squatting (dependency confusion) or suspicious install hooks (postinstall).",
+      "purpose": "Prevent malicious actors from injecting malware via public npm/PyPI registry takeovers.",
+      "risk_addressed": "Supply chain compromise, Remote code execution during build/install phase.",
+      "required_evidence": "Package registry config (.npmrc, pip.conf) and lifecycle script definitions.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Sentinel Corporate SecOps Dependency Policy",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "SCA Supply Chain Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All software builds with private registries",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SCA-06A",
+          "title": "Enforce Scoped Registries & Disable Unsafe Install Hooks",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-CONFUSE-001",
+          "passCriteria": "Internal packages use scoped namespaces (@sentinel/*) routed exclusively to Artifactory.",
+          "remediationGuidance": "Configure npm with --ignore-scripts in CI and claim namespace on public registries."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SCA-06A",
+          "title": "Enforce Scoped Registries & Disable Unsafe Install Hooks",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-CONFUSE-001",
+          "passCriteria": "Internal packages use scoped namespaces (@sentinel/*) routed exclusively to Artifactory.",
+          "remediationGuidance": "Configure npm with --ignore-scripts in CI and claim namespace on public registries."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SCA-07",
+      "code": "CHK-SCA-07",
+      "title": "Untrusted Build Plugins, CI Actions & Base Images",
+      "agent_name": "sca_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Untrusted build plugins, CI actions, base images, or downloaded binaries",
+      "module_id": "MOD-SCA",
+      "module_name": "Software Composition Analysis (SCA)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "CI/CD Security / SLSA Level 3",
+      "description": "Audit CI/CD pipeline definitions for unpinned third-party actions, curl-to-bash pipelines, or untrusted container base images.",
+      "purpose": "Protect build pipelines from poisoned runner environments.",
+      "risk_addressed": "Build runner compromise, Artifact tampering, CI token theft.",
+      "required_evidence": "GitLab CI (.gitlab-ci.yml), GitHub Actions (.github/workflows), Dockerfile FROM instructions.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "CI/CD Pipeline Security Standard \u00a74",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "SCA Supply Chain Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "CI/CD pipelines & build configurations",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SCA-07A",
+          "title": "Pin CI Actions to Immutable Commit SHAs & Use Trusted Base Images",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-ACTION-001",
+          "passCriteria": "Zero mutable @master/@v1 action references; base images sourced from internal mirrors.",
+          "remediationGuidance": "Pin actions to full 40-character commit hashes and use hardened distroless base images."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SCA-07A",
+          "title": "Pin CI Actions to Immutable Commit SHAs & Use Trusted Base Images",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-ACTION-001",
+          "passCriteria": "Zero mutable @master/@v1 action references; base images sourced from internal mirrors.",
+          "remediationGuidance": "Pin actions to full 40-character commit hashes and use hardened distroless base images."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SCA-08",
+      "code": "CHK-SCA-08",
+      "title": "Missing Lockfiles & Manifest Inconsistencies",
+      "agent_name": "sca_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Missing lockfiles or inconsistencies between manifests and lockfiles",
+      "module_id": "MOD-SCA",
+      "module_name": "Software Composition Analysis (SCA)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "Reproducible Builds & SLSA Level 2",
+      "description": "Ensure package lockfiles (package-lock.json, poetry.lock, Cargo.lock) are committed and strictly aligned with manifests.",
+      "purpose": "Guarantee deterministic artifact compilation across developer workstations and CI runners.",
+      "risk_addressed": "Divergent build outputs, Unaudited dependency drift.",
+      "required_evidence": "Presence and sync status of lockfiles in repository root.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "CISO Software Delivery Quality Standard",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "SCA Supply Chain Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All software projects",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SCA-08A",
+          "title": "Enforce Lockfile CI Verification (npm ci / poetry install --sync)",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-LOCK-001",
+          "passCriteria": "Lockfile exists and passes strict non-mutating install in CI pipeline.",
+          "remediationGuidance": "Commit lockfile and execute 'npm ci' or equivalent in pipeline builds."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SCA-08A",
+          "title": "Enforce Lockfile CI Verification (npm ci / poetry install --sync)",
+          "method": "AUTOMATED",
+          "ruleBinding": "SCA-LOCK-001",
+          "passCriteria": "Lockfile exists and passes strict non-mutating install in CI pipeline.",
+          "remediationGuidance": "Commit lockfile and execute 'npm ci' or equivalent in pipeline builds."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SCA-09",
+      "code": "CHK-SCA-09",
+      "title": "Risky Automated Update Practices",
+      "agent_name": "sca_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Risky update practices, such as unreviewed automated dependency changes",
+      "module_id": "MOD-SCA",
+      "module_name": "Software Composition Analysis (SCA)",
+      "severity": "MEDIUM",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "Change Management & Code Review Standards",
+      "description": "Verify that automated dependency bots (Dependabot, Renovate) require human review and full integration test passes before merging.",
+      "purpose": "Prevent compromised dependencies from merging silently via auto-merge rules.",
+      "risk_addressed": "Supply chain poisoning via compromised bot merges.",
+      "required_evidence": "Renovate/Dependabot configuration and branch protection rules.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Change Governance Policy \u00a77",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "SCA Supply Chain Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Automated update bot workflows",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SCA-09A",
+          "title": "Disable Unconditional Auto-Merge on External Package Updates",
+          "method": "MANUAL",
+          "ruleBinding": "SCA-AUTO-001",
+          "passCriteria": "All dependency pull requests require at least 1 peer approval and passing security tests.",
+          "remediationGuidance": "Configure branch protections to enforce required reviews on bot PRs."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SCA-09A",
+          "title": "Disable Unconditional Auto-Merge on External Package Updates",
+          "method": "MANUAL",
+          "ruleBinding": "SCA-AUTO-001",
+          "passCriteria": "All dependency pull requests require at least 1 peer approval and passing security tests.",
+          "remediationGuidance": "Configure branch protections to enforce required reviews on bot PRs."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SEC-01",
+      "code": "CHK-SEC-01",
+      "title": "Hardcoded API Keys, Passwords, Tokens & Cloud Credentials",
+      "agent_name": "secrets_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "API keys, passwords, tokens, private keys, certificates, cloud credentials, and connection strings in source or configuration",
+      "module_id": "MOD-SECRETS",
+      "module_name": "Secrets & Credential Leakage Scanner (SECRETS)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "A07:2021 / CWE-798 Hard-coded Credentials",
+      "description": "Scan files for committed secrets: AWS/GCP keys, database connection strings, JWT signing secrets, Slack/GitLab tokens, RSA private keys, and passwords.",
+      "purpose": "Eliminate static credentials embedded in repository files.",
+      "risk_addressed": "Infrastructure compromise, Unauthorized database takeover, Cloud resource abuse.",
+      "required_evidence": "File paths, line numbers, and masked token footprints (e.g. glpat-***, AKIA***).",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "OWASP Secrets Management Cheat Sheet",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "Secrets Detection Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "All files in repository tree",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SEC-01A",
+          "title": "Zero-Tolerance Secret Blocking & Immediate Revocation",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-KEY-001",
+          "passCriteria": "Zero high-entropy strings or known credential patterns in committed files.",
+          "remediationGuidance": "Revoke leaked credential immediately and migrate secret to HashiCorp Vault or AWS Secrets Manager."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SEC-01A",
+          "title": "Zero-Tolerance Secret Blocking & Immediate Revocation",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-KEY-001",
+          "passCriteria": "Zero high-entropy strings or known credential patterns in committed files.",
+          "remediationGuidance": "Revoke leaked credential immediately and migrate secret to HashiCorp Vault or AWS Secrets Manager."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SEC-02",
+      "code": "CHK-SEC-02",
+      "title": "Secrets in Git History, Build Artifacts & CI Configurations",
+      "agent_name": "secrets_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Secrets in committed history, build artifacts, container images, logs, test output, or CI/CD configuration",
+      "module_id": "MOD-SECRETS",
+      "module_name": "Secrets & Credential Leakage Scanner (SECRETS)",
+      "severity": "CRITICAL",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "CWE-538 / GitLeaks History Scanning",
+      "description": "Inspect historical git commits, CI/CD environment files (.gitlab-ci.yml, Dockerfiles), and build logs for inadvertently committed credentials.",
+      "purpose": "Detect secrets that may have been committed in older revisions and remain in git packfiles.",
+      "risk_addressed": "Historical secret recovery, Clone-based secret extraction.",
+      "required_evidence": "Git commit hashes, diff hunks, and pipeline configuration lines.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "CISO Secrets Retention Standard \u00a72",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "Secrets Detection Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Git commit history and CI definitions",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SEC-02A",
+          "title": "Purge Historic Secrets with git-filter-repo / BFG",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-HIST-001",
+          "passCriteria": "Complete git commit history free of unrevoked historical credentials.",
+          "remediationGuidance": "Purge commit history using git-filter-repo, invalidate keys, and rotate repository credentials."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SEC-02A",
+          "title": "Purge Historic Secrets with git-filter-repo / BFG",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-HIST-001",
+          "passCriteria": "Complete git commit history free of unrevoked historical credentials.",
+          "remediationGuidance": "Purge commit history using git-filter-repo, invalidate keys, and rotate repository credentials."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SEC-03",
+      "code": "CHK-SEC-03",
+      "title": "Secrets Printed in Exceptions, Debug Logs & HTTP Responses",
+      "agent_name": "secrets_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Secrets printed in exceptions, debug logs, command output, or HTTP responses",
+      "module_id": "MOD-SECRETS",
+      "module_name": "Secrets & Credential Leakage Scanner (SECRETS)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "CWE-532 / OWASP Logging Cheat Sheet",
+      "description": "Identify configuration and code paths where authorization tokens, Bearer headers, or database passwords are printed in exceptions or logs.",
+      "purpose": "Stop credentials from leaking to third-party logging and APM systems.",
+      "risk_addressed": "Credential exposure via Datadog/Splunk/CloudWatch log aggregation.",
+      "required_evidence": "Logger format strings and print statements taking sensitive variables.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Log Management Security Guidelines \u00a73",
+      "status": "ACTIVE",
+      "sla_days": 2.0,
+      "author": "Secrets Detection Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Logging and exception handling utilities",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SEC-03A",
+          "title": "Mask Bearer Tokens and Authorization Headers in HTTP Logs",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-LOG-001",
+          "passCriteria": "All authorization headers truncated or redacted in logging middleware.",
+          "remediationGuidance": "Install automatic masking filters in the central logging pipeline."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SEC-03A",
+          "title": "Mask Bearer Tokens and Authorization Headers in HTTP Logs",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-LOG-001",
+          "passCriteria": "All authorization headers truncated or redacted in logging middleware.",
+          "remediationGuidance": "Install automatic masking filters in the central logging pipeline."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SEC-04",
+      "code": "CHK-SEC-04",
+      "title": "Long-Lived & Broadly Shared Credentials",
+      "agent_name": "secrets_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Long-lived or broadly shared credentials where configuration reveals this",
+      "module_id": "MOD-SECRETS",
+      "module_name": "Secrets & Credential Leakage Scanner (SECRETS)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "NIST 800-53 IA-5 / Identity Governance",
+      "description": "Detect static tokens with indefinite or multi-year validity, shared root account API keys, or lack of short-lived ephemeral certificates.",
+      "purpose": "Enforce principle of least privilege and maximum credential freshness.",
+      "risk_addressed": "Persistent compromise, Inability to identify perpetrator due to shared account.",
+      "required_evidence": "Token expiration settings, IAM user service account definitions.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "IAM Token Expiration Standard \u00a74.2",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "Secrets Detection Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Service accounts and API integrations",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-FINTECH",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SEC-04A",
+          "title": "Migrate Static Keys to OIDC / Short-Lived Ephemeral Roles",
+          "method": "HYBRID",
+          "ruleBinding": "SEC-EPHEM-001",
+          "passCriteria": "Tokens expire within 1 hour; use workload identity federation for cloud access.",
+          "remediationGuidance": "Adopt GitLab OIDC with AWS IAM / GCP Workload Identity Federation."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SEC-04A",
+          "title": "Migrate Static Keys to OIDC / Short-Lived Ephemeral Roles",
+          "method": "HYBRID",
+          "ruleBinding": "SEC-EPHEM-001",
+          "passCriteria": "Tokens expire within 1 hour; use workload identity federation for cloud access.",
+          "remediationGuidance": "Adopt GitLab OIDC with AWS IAM / GCP Workload Identity Federation."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SEC-05",
+      "code": "CHK-SEC-05",
+      "title": "Unsafe Secret Storage, Permissions & Rotation Practices",
+      "agent_name": "secrets_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Unsafe storage, distribution, permissions, rotation, or revocation practices",
+      "module_id": "MOD-SECRETS",
+      "module_name": "Secrets & Credential Leakage Scanner (SECRETS)",
+      "severity": "HIGH",
+      "enforcement": "WARNING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "CIS Benchmark Secrets Storage",
+      "description": "Inspect how secrets are stored: unencrypted .env files with world-readable permissions (0666), plaintext configmaps, or lack of automated rotation.",
+      "purpose": "Ensure secrets are encrypted at rest and access is restricted to verified runtime identities.",
+      "risk_addressed": "Local privilege escalation, Credential exfiltration via container mount.",
+      "required_evidence": "File permissions, Kubernetes Secret manifests, Vault configuration.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Secrets Management Policy \u00a75",
+      "status": "ACTIVE",
+      "sla_days": 7.0,
+      "author": "Secrets Detection Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Configuration and deployment infrastructure",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SEC-05A",
+          "title": "Inject Secrets into Container Memory via External Secrets Operator",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-STORAGE-001",
+          "passCriteria": "No plaintext secrets stored in git; secrets injected directly from Vault.",
+          "remediationGuidance": "Use External Secrets Operator (ESO) or HashiCorp Vault Agent Sidecar."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SEC-05A",
+          "title": "Inject Secrets into Container Memory via External Secrets Operator",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-STORAGE-001",
+          "passCriteria": "No plaintext secrets stored in git; secrets injected directly from Vault.",
+          "remediationGuidance": "Use External Secrets Operator (ESO) or HashiCorp Vault Agent Sidecar."
+        }
+      ]
+    },
+    {
+      "id": "CHK-SEC-06",
+      "code": "CHK-SEC-06",
+      "title": "Placeholder / Test Credentials Mistakenly Deployed",
+      "agent_name": "secrets_agent",
+      "project_name": "All Projects",
+      "project_id": null,
+      "category": "Placeholder/example credentials mistakenly used in a deployable configuration",
+      "module_id": "MOD-SECRETS",
+      "module_name": "Secrets & Credential Leakage Scanner (SECRETS)",
+      "severity": "HIGH",
+      "enforcement": "BLOCKING",
+      "compliance_framework": "OWASP Top 10:2025",
+      "standard_ref": "Default Credential Abuse / CWE-1188",
+      "description": "Identify example credentials (e.g. 'changeme', 'password123', 'admin:admin', 'test_key') deployed in production or staging configurations.",
+      "purpose": "Prevent default or sample credentials from exposing deployable assets.",
+      "risk_addressed": "Immediate unauthorized access via predictable default passwords.",
+      "required_evidence": "Production and staging deployment manifests containing placeholder credentials.",
+      "default_selected": true,
+      "selected": true,
+      "owner_policy_source": "Enterprise Hardening Standards \u00a71",
+      "status": "ACTIVE",
+      "sla_days": 1.0,
+      "author": "Secrets Detection Specialist",
+      "version": "v1.0.0",
+      "applicable_scope": "Environment and deployable config files",
+      "applicable_project_type_ids": [
+        "PRJTYP-MICRO",
+        "PRJTYP-SPA",
+        "PRJTYP-API"
+      ],
+      "controls": [
+        {
+          "id": "CTRL-SEC-06A",
+          "title": "Block Known Default Credentials in Production Overlays",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-DEFAULT-001",
+          "passCriteria": "Zero default strings like 'admin', 'test', 'secret' in non-local environments.",
+          "remediationGuidance": "Enforce deployment gates that fail if environment variables match known dummy values."
+        }
+      ],
+      "items": [
+        {
+          "id": "CTRL-SEC-06A",
+          "title": "Block Known Default Credentials in Production Overlays",
+          "method": "AUTOMATED",
+          "ruleBinding": "SEC-DEFAULT-001",
+          "passCriteria": "Zero default strings like 'admin', 'test', 'secret' in non-local environments.",
+          "remediationGuidance": "Enforce deployment gates that fail if environment variables match known dummy values."
+        }
+      ]
+    }
+  ]
+}

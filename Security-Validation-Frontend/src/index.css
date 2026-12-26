@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: var(--theme-surface);
+  --color-surface-dim: var(--theme-surface-dim);
+  --color-surface-bright: var(--theme-surface-bright);
+  --color-surface-container-lowest: var(--theme-surface-lowest);
+  --color-surface-container-low: var(--theme-surface-low);
+  --color-surface-container: var(--theme-surface);
+  --color-surface-container-high: var(--theme-surface-high);
+  --color-surface-container-highest: var(--theme-surface-highest);
+  --color-surface-variant: var(--theme-surface-variant);
+  --color-on-surface: var(--theme-on-surface);
+  --color-on-surface-variant: var(--theme-on-surface-variant);
+  --color-inverse-surface: var(--theme-inverse-surface);
+  --color-inverse-on-surface: var(--theme-inverse-on-surface);
+  --color-outline: var(--theme-outline);
+  --color-outline-variant: var(--theme-outline-variant);
+  --color-surface-tint: #38bdf8;
+  --color-primary: #0ea5e9;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #38bdf8;
+  --color-on-primary-container: #000000;
+  --color-primary-fixed: #e0f2fe;
+  --color-primary-fixed-dim: #0ea5e9;
+  --color-on-primary-fixed: #000000;
+  --color-on-primary-fixed-variant: #0369a1;
+  --color-secondary: #32c832;
+  --color-on-secondary: #000000;
+  --color-secondary-container: #228722;
+  --color-on-secondary-container: #ffffff;
+  --color-secondary-fixed: #9be99b;
+  --color-secondary-fixed-dim: #32c832;
+  --color-on-secondary-fixed: #002100;
+  --color-on-secondary-fixed-variant: #165616;
+  --color-tertiary: #527edb;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #4bb4e6;
+  --color-on-tertiary-container: #000000;
+  --color-tertiary-fixed: #d2e4ff;
+  --color-tertiary-fixed-dim: #527edb;
+  --color-on-tertiary-fixed: #001c38;
+  --color-on-tertiary-fixed-variant: #284482;
+  --color-error: #cd3c14;
+  --color-on-error: #ffffff;
+  --color-error-container: #a82705;
+  --color-on-error-container: #ffffff;
+  --color-background: var(--theme-background);
+  --color-on-background: var(--theme-on-background);
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2rem;
+  --spacing-space-2xl: 3rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-margin: 2rem;
+
+  --font-headline: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Sentinel Boosted Light Mode (Default) */
+:root,
+:root.light,
+:root[data-bs-theme="light"],
+.light,
+[data-bs-theme="light"] {
+  --theme-background: #f6f6f6;
+  --theme-on-background: #000000;
+  --theme-surface: #ffffff;
+  --theme-surface-dim: #f0f0f0;
+  --theme-surface-bright: #ffffff;
+  --theme-surface-lowest: #ffffff;
+  --theme-surface-low: #f8f9fa;
+  --theme-surface-high: #eeeeee;
+  --theme-surface-highest: #e0e0e0;
+  --theme-surface-variant: #e8e8e8;
+  --theme-on-surface: #000000;
+  --theme-on-surface-variant: #333333;
+  --theme-inverse-surface: #000000;
+  --theme-inverse-on-surface: #ffffff;
+  --theme-outline: #666666;
+  --theme-outline-variant: #cccccc;
+}
+
+/* Sentinel Boosted Dark Mode */
+:root.dark,
+:root[data-bs-theme="dark"],
+.dark,
+[data-bs-theme="dark"] {
+  --theme-background: #000000;
+  --theme-on-background: #ffffff;
+  --theme-surface: #141414;
+  --theme-surface-dim: #0a0a0a;
+  --theme-surface-bright: #242424;
+  --theme-surface-lowest: #050505;
+  --theme-surface-low: #101010;
+  --theme-surface-high: #1c1c1c;
+  --theme-surface-highest: #282828;
+  --theme-surface-variant: #222222;
+  --theme-on-surface: #ffffff;
+  --theme-on-surface-variant: #cccccc;
+  --theme-inverse-surface: #ffffff;
+  --theme-inverse-on-surface: #000000;
+  --theme-outline: #777777;
+  --theme-outline-variant: #333333;
+}
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--theme-background);
+    color: var(--theme-on-surface);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  
+  /* Custom scrollbar matching Sentinel Boosted theme variables */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--theme-surface-dim);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--theme-surface-highest);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-outline);
+  }
+}
+
+.font-headline-xl {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.25rem;
+  line-height: 2.75rem;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.font-headline-lg {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.font-headline-sm {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.font-body-lg {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}
+
+.font-body-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.font-body-sm {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+.font-code-md {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.font-code-sm {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.font-label-caps {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  line-height: 0.875rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+/* Material symbol utilities */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+  display: inline-block;
+}
+
+/* =========================================================================
+   Sentinel Boosted KPI Cards — Dark Mode Sentinel Border
+   In dark mode, every KPI card across the whole design displays an
+   Sentinel brand border (#38bdf8) with a subtle warm glow.
+   ========================================================================= */
+.kpi-card {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root.dark .kpi-card,
+:root[data-bs-theme="dark"] .kpi-card,
+.dark .kpi-card,
+[data-bs-theme="dark"] .kpi-card,
+html.dark .kpi-card,
+html[data-bs-theme="dark"] .kpi-card {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.16) !important;
+}
+
+:root.dark .kpi-card:hover,
+:root[data-bs-theme="dark"] .kpi-card:hover,
+.dark .kpi-card:hover,
+[data-bs-theme="dark"] .kpi-card:hover,
+html.dark .kpi-card:hover,
+html[data-bs-theme="dark"] .kpi-card:hover {
+  border-color: #7dd3fc !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.28) !important;
+}
+
+/* =========================================================================
+   Sentinel Boosted 5.3 Component Guidelines Enhancements
+   WCAG 2.1 AA Focus Ring, Underline Active Tabs, & Form Controls
+   ========================================================================= */
+
+/* 1. Mandatory Accessible Sentinel Focus Ring (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 2px solid #0ea5e9 !important;
+  outline-offset: 2px !important;
+}
+
+/* 2. Sentinel Boosted Underline Navigation Tabs */
+.nav-tabs .nav-link.active,
+.tab-active,
+[role="tab"][aria-selected="true"] {
+  border-bottom: 2px solid #0ea5e9 !important;
+  color: #0ea5e9 !important;
+}
+
+/* 3. Sentinel Form Controls Focus Border */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #0ea5e9 !important;
+}
+
+

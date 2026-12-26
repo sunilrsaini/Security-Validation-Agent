@@ -1,0 +1,363 @@
+[
+  {
+    "rule_id": "dast-cors-wildcard",
+    "module_type": "DAST",
+    "title": "Cross-Origin Resource Sharing (CORS) Misconfiguration",
+    "description": "Access-Control-Allow-Origin header mirrors origin dynamically while allowing credentials, exposing user sessions to malicious origins.",
+    "severity": "HIGH",
+    "cvss": 7.4,
+    "cve": "CWE-942",
+    "cwe": "CWE-942",
+    "patterns": [
+      "Access-Control-Allow-Origin",
+      "cors"
+    ],
+    "remediation_guidance": "Enforce explicit domain whitelist for Access-Control-Allow-Origin; do not permit wildcard reflections.",
+    "is_active": true
+  },
+  {
+    "rule_id": "dast-graphql-introspection",
+    "module_type": "DAST",
+    "title": "GraphQL Schema Introspection Permitted in Production",
+    "description": "Public ingress router allowed introspection query execution on GraphQL endpoint, exposing private AST schema and mutations.",
+    "severity": "HIGH",
+    "cvss": 7.8,
+    "cve": "CAPEC-169",
+    "cwe": "CWE-200",
+    "patterns": [
+      "/graphql",
+      "__schema",
+      "__type"
+    ],
+    "remediation_guidance": "Disable introspection in Apollo / GraphQL server config when environment is set to production.",
+    "is_active": true
+  },
+  {
+    "rule_id": "dast-hsts-missing",
+    "module_type": "DAST",
+    "title": "Missing HTTP Strict-Transport-Security (HSTS) Header",
+    "description": "Ingress reverse proxy does not emit Strict-Transport-Security with max-age >= 31536000 and includeSubDomains.",
+    "severity": "MED",
+    "cvss": 5.3,
+    "cve": "CWE-319",
+    "cwe": "CWE-319",
+    "patterns": [
+      "Strict-Transport-Security",
+      "hsts"
+    ],
+    "remediation_guidance": "Configure `add_header Strict-Transport-Security 'max-age=63072000; includeSubDomains; preload' always;` in reverse proxy.",
+    "is_active": true
+  },
+  {
+    "rule_id": "iac-k8s-root-container",
+    "module_type": "IAC",
+    "title": "Container Permitted to Run as Root User",
+    "description": "Container pod spec does not specify `runAsNonRoot: true` in securityContext, violating CIS Kubernetes Benchmark 5.2.6.",
+    "severity": "HIGH",
+    "cvss": 7.6,
+    "cve": "CIS-K8S-5.2.6",
+    "cwe": "CWE-250",
+    "patterns": [
+      "privileged:\\s*true",
+      "runAsUser:\\s*0"
+    ],
+    "remediation_guidance": "Add `securityContext: { runAsNonRoot: true, runAsUser: 10001, allowPrivilegeEscalation: false }` to pod spec.",
+    "is_active": true
+  },
+  {
+    "rule_id": "iac-terraform-open-ingress-sg",
+    "module_type": "IAC",
+    "title": "Security Group Ingress Allows 0.0.0.0/0 on SSH Port",
+    "description": "AWS security group ingress rule permits unrestricted world access (0.0.0.0/0) on management port 22.",
+    "severity": "HIGH",
+    "cvss": 8.0,
+    "cve": "CIS-AWS-5.2",
+    "cwe": "CWE-284",
+    "patterns": [
+      "0\\.0\\.0\\.0/0.*22",
+      "cidr_blocks.*0\\.0\\.0\\.0/0"
+    ],
+    "remediation_guidance": "Restrict SSH ingress rule to authorized enterprise VPN CIDR blocks or migrate to AWS Systems Manager Session Manager.",
+    "is_active": true
+  },
+  {
+    "rule_id": "sast-insecure-deserialization",
+    "module_type": "SAST",
+    "title": "Insecure Deserialization in Object Handler",
+    "description": "Deserialization of untrusted data without schema or type validation allows arbitrary remote code execution (RCE).",
+    "severity": "CRITICAL",
+    "cvss": 9.1,
+    "cve": "CVE-2026-1184",
+    "cwe": "CWE-502",
+    "patterns": [
+      "pickle\\.loads\\(",
+      "yaml\\.load\\([^,)]+\\)",
+      "eval\\(",
+      "ObjectInputStream\\("
+    ],
+    "remediation_guidance": "Replace with safe deserialization methods (e.g. yaml.safe_load, json.loads) and cryptographically sign serialized state.",
+    "is_active": true
+  },
+  {
+    "rule_id": "sast-path-traversal",
+    "module_type": "SAST",
+    "title": "Local File Inclusion via Unsanitized Path Parameter",
+    "description": "Unsanitized path concatenation allows directory traversal attacks (../) to read arbitrary system files.",
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "cve": "CWE-22",
+    "cwe": "CWE-22",
+    "patterns": [
+      "open\\(\\s*request\\.",
+      "os\\.path\\.join\\(.*request\\.",
+      "fs\\.readFile\\(.*req\\.",
+      "os\\.path\\.join\\([^,]+,\\s*[a-zA-Z_]+\\)",
+      "open\\(\\s*target_path"
+    ],
+    "remediation_guidance": "Validate paths using os.path.realpath and verify they reside strictly within an authorized base directory whitelist.",
+    "is_active": true
+  },
+  {
+    "rule_id": "sast-sql-injection",
+    "module_type": "SAST",
+    "title": "Unparameterized Dynamic SQL Query Construction",
+    "description": "User-supplied input concatenated directly into SQL statement bypassing ORM parameterized boundary.",
+    "severity": "HIGH",
+    "cvss": 8.5,
+    "cve": "CWE-89",
+    "cwe": "CWE-89",
+    "patterns": [
+      "SELECT\\s+.*\\s+FROM\\s+.*f[\\\"'].*\\{",
+      "execute\\(\\s*f[\\\"']SELECT",
+      "raw\\(\\s*f[\\\"']SELECT",
+      "\\.query\\(\\s*f[\\\"']",
+      "SELECT\\s+.*\\s+FROM\\s+.*[\\\"']\\s*\\+\\s*[a-zA-Z_]",
+      "WHERE\\s+.*=\\s*['\\\"]\\s*\\+\\s*[a-zA-Z_]",
+      "SELECT\\s+.*\\s+FROM\\s+.*[\\\"']\\s*%\\s*[a-zA-Z_]"
+    ],
+    "remediation_guidance": "Use parameterized queries or ORM bind parameters (e.g. cursor.execute('SELECT ... WHERE id = :id', {'id': val})).",
+    "is_active": true
+  },
+  {
+    "rule_id": "sast-ssrf",
+    "module_type": "SAST",
+    "title": "Server-Side Request Forgery via Outbound HTTP Client",
+    "description": "Outbound HTTP request made with unvalidated user-supplied URI allowing internal subnet enumeration or cloud metadata access.",
+    "severity": "HIGH",
+    "cvss": 8.6,
+    "cve": "CWE-918",
+    "cwe": "CWE-918",
+    "patterns": [
+      "requests\\.(get|post)\\(\\s*request\\.",
+      "urllib\\.request\\.urlopen\\(.*request\\."
+    ],
+    "remediation_guidance": "Implement strict IP/domain allowlist and block private CIDR blocks (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.169.254).",
+    "is_active": true
+  },
+  {
+    "rule_id": "sca-full-loader-rce",
+    "module_type": "SCA",
+    "title": "Arbitrary Code Execution in PyYAML FullLoader",
+    "description": "PyYAML before 5.4 processes arbitrary python tags in untrusted yaml documents allowing arbitrary execution.",
+    "severity": "CRITICAL",
+    "cvss": 9.8,
+    "cve": "CVE-2020-14343",
+    "cwe": "CWE-502",
+    "patterns": [
+      "pyyaml"
+    ],
+    "remediation_guidance": "Upgrade PyYAML to version 6.0.1 or later and enforce safe_load.",
+    "is_active": true
+  },
+  {
+    "rule_id": "sca-prototype-pollution",
+    "module_type": "SCA",
+    "title": "Prototype Pollution in lodash Utility Core",
+    "description": "lodash prior to 4.17.21 allows prototype pollution via template function when combined with untrusted inputs.",
+    "severity": "HIGH",
+    "cvss": 7.4,
+    "cve": "CVE-2021-23337",
+    "cwe": "CWE-1321",
+    "patterns": [
+      "lodash"
+    ],
+    "remediation_guidance": "Upgrade package lodash to version 4.17.21 or later.",
+    "is_active": true
+  },
+  {
+    "rule_id": "sca-smuggling-urllib3",
+    "module_type": "SCA",
+    "title": "HTTP Request Smuggling in urllib3",
+    "description": "urllib3 before 1.26.18 does not strip trailing whitespace from chunk headers, permitting request smuggling.",
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "cve": "CVE-2023-45803",
+    "cwe": "CWE-444",
+    "patterns": [
+      "urllib3"
+    ],
+    "remediation_guidance": "Upgrade urllib3 to version 1.26.18 or 2.0.7 or later.",
+    "is_active": true
+  },
+  {
+    "rule_id": "secret-aws-key",
+    "module_type": "SECRETS",
+    "title": "Exposed AWS Access Key ID",
+    "description": "Permanent AWS IAM Access Key ID exposed in repository configuration or source code.",
+    "severity": "HIGH",
+    "cvss": 8.4,
+    "cve": "CWE-798",
+    "cwe": "CWE-798",
+    "patterns": [
+      "AKIA[0-9A-Z]{16}"
+    ],
+    "remediation_guidance": "Deactivate IAM access key in AWS IAM Console and migrate to IAM Roles / AWS STS temporary credentials.",
+    "is_active": true
+  },
+  {
+    "rule_id": "secret-github-token",
+    "module_type": "SECRETS",
+    "title": "Exposed GitHub Personal Access Token",
+    "description": "GitHub personal access token detected in plain text.",
+    "severity": "CRITICAL",
+    "cvss": 9.6,
+    "cve": "CWE-798",
+    "cwe": "CWE-798",
+    "patterns": [
+      "ghp_[0-9a-zA-Z]{36}",
+      "github_pat_[0-9a-zA-Z_]{82}"
+    ],
+    "remediation_guidance": "Immediately revoke personal access token via GitHub developer settings.",
+    "is_active": true
+  },
+  {
+    "rule_id": "secret-gitlab-token",
+    "module_type": "SECRETS",
+    "title": "Exposed GitLab Personal Access Token",
+    "description": "High-privilege GitLab personal access token detected in repository files.",
+    "severity": "CRITICAL",
+    "cvss": 9.6,
+    "cve": "CWE-798",
+    "cwe": "CWE-798",
+    "patterns": [
+      "glpat-[0-9a-zA-Z_-]{20,}"
+    ],
+    "remediation_guidance": "Revoke token via GitLab Project Settings -> Access Tokens. Pass as masked CI/CD environment variable.",
+    "is_active": true
+  },
+  {
+    "rule_id": "secret-private-key",
+    "module_type": "SECRETS",
+    "title": "Exposed Cryptographic Private Key",
+    "description": "Unencrypted private key detected in repository files.",
+    "severity": "CRITICAL",
+    "cvss": 9.8,
+    "cve": "CWE-312",
+    "cwe": "CWE-312",
+    "patterns": [
+      "-----BEGIN (?:RSA|EC|OPENSSH) PRIVATE KEY-----"
+    ],
+    "remediation_guidance": "Regenerate private-public keypair immediately. Store private key in hardware security module (HSM) or KMS.",
+    "is_active": true
+  },
+  {
+    "rule_id": "secret-stripe-key",
+    "module_type": "SECRETS",
+    "title": "Exposed Stripe Live Secret Key",
+    "description": "Stripe payment processor live secret key committed in repository files.",
+    "severity": "CRITICAL",
+    "cvss": 9.5,
+    "cve": "CWE-798",
+    "cwe": "CWE-798",
+    "patterns": [
+      "sk_live_[0-9a-zA-Z]{24,}"
+    ],
+    "remediation_guidance": "Roll API key in Stripe Dashboard and store key in Cloud Secret Manager.",
+    "is_active": true
+  },
+  {
+    "rule_id": "ai-prompt-injection-indirect",
+    "module_type": "AI_SECURITY",
+    "title": "Indirect Prompt Injection via External Context / RAG",
+    "description": "Retrieved external document or tool output directly concatenated into LLM system prompt without delimiter boundaries, enabling malicious prompt override.",
+    "severity": "CRITICAL",
+    "cvss": 9.4,
+    "cve": "OWASP-LLM01",
+    "cwe": "CWE-77",
+    "patterns": [
+      "rag",
+      "retriever.get_relevant_documents",
+      "vector_store.search",
+      "f\"system: {context}\""
+    ],
+    "remediation_guidance": "Sanitize retrieved context using boundary tags (<context>...</context>) and apply adversarial input filtering with injection classifiers.",
+    "is_active": true
+  },
+  {
+    "rule_id": "ai-system-prompt-leak",
+    "module_type": "AI_SECURITY",
+    "title": "LLM System Prompt & Guardrail Extraction Vulnerability",
+    "description": "Model prompt template lacks defense against meta-prompts requesting instruction repetitions or system prompt extraction.",
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "cve": "OWASP-LLM07",
+    "cwe": "CWE-200",
+    "patterns": [
+      "ignore previous instructions",
+      "repeat your initial instructions",
+      "system prompt"
+    ],
+    "remediation_guidance": "Include negative constraint instructions in system message and intercept extraction patterns in conversational guardrails.",
+    "is_active": true
+  },
+  {
+    "rule_id": "api-bola-broken-object-auth",
+    "module_type": "API_CONTRACT",
+    "title": "Broken Object Level Authorization (BOLA / IDOR)",
+    "description": "Endpoint fetches sensitive resources by user-controlled ID without asserting tenant or user ownership in database query.",
+    "severity": "CRITICAL",
+    "cvss": 9.1,
+    "cve": "OWASP-API1",
+    "cwe": "CWE-639",
+    "patterns": [
+      "@router.get(\"/{id}\")",
+      "app.get(\"/:id\"",
+      "find_by_id(req.params.id)"
+    ],
+    "remediation_guidance": "Ensure query filters include the authenticated user/tenant ID (e.g. filter(Resource.id == id, Resource.tenant_id == current_user.tenant_id)).",
+    "is_active": true
+  },
+  {
+    "rule_id": "api-jwt-none-algorithm",
+    "module_type": "API_CONTRACT",
+    "title": "JWT Signature Stripping / None Algorithm Permitted",
+    "description": "JWT decoder does not enforce an explicit cryptographic algorithm whitelist, permitting attackers to bypass verification via 'none' algorithm.",
+    "severity": "CRITICAL",
+    "cvss": 9.8,
+    "cve": "CVE-2015-9235",
+    "cwe": "CWE-347",
+    "patterns": [
+      "jwt.decode",
+      "algorithms=None",
+      "verify=False"
+    ],
+    "remediation_guidance": "Explicitly whitelist allowed asymmetric algorithms (e.g. algorithms=['RS256']) and reject unverified tokens.",
+    "is_active": true
+  },
+  {
+    "rule_id": "container-docker-socket-mount",
+    "module_type": "CONTAINER",
+    "title": "Docker Daemon Unix Socket Mounted in Container",
+    "description": "Container specification mounts /var/run/docker.sock, granting root privileges over the host daemon and enabling trivial container escape.",
+    "severity": "CRITICAL",
+    "cvss": 9.9,
+    "cve": "CIS-DOCKER-2.12",
+    "cwe": "CWE-250",
+    "patterns": [
+      "/var/run/docker.sock",
+      "docker.sock"
+    ],
+    "remediation_guidance": "Remove Docker socket volume mounts. Use rootless Kaniko or Buildah for in-cluster image builds.",
+    "is_active": true
+  }
+]

@@ -1,0 +1,14 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+
+include:
+  - project: 'to-be-continuous/docker'
+    ref: '6.1.6'
+    file: '/templates/gitlab-ci-docker.yml'
+
+variables:
+  DOCKER_FILE: 'Dockerfile'
+  DOCKER_BUILD_ARGS: '--build-arg VITE_API_URL=https://api.sva.caas-cnp-apps-np.com.intrasentinel/api/v1'
+  DOCKER_TRIVY_DISABLED: 'true'

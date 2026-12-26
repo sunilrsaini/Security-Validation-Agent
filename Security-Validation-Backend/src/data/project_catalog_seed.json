@@ -1,0 +1,632 @@
+[
+  {
+    "id": "01",
+    "name": "Enterprise SaaS Management Platform",
+    "domain": "Software Applications",
+    "category": "Web Application",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "02",
+    "name": "Smart E-Commerce Marketplace",
+    "domain": "Software Applications",
+    "category": "Web Application",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "03",
+    "name": "Mobile Banking Application",
+    "domain": "Software Applications",
+    "category": "Mobile Development",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "04",
+    "name": "Field Workforce Management App",
+    "domain": "Software Applications",
+    "category": "Mobile Development",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "05",
+    "name": "Enterprise API Management Platform",
+    "domain": "Software Applications",
+    "category": "Backend Development",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "06",
+    "name": "Distributed Order Processing System",
+    "domain": "Software Applications",
+    "category": "Backend Development",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "07",
+    "name": "Enterprise Resource Planning System",
+    "domain": "Software Applications",
+    "category": "Enterprise Software",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "08",
+    "name": "Customer Relationship Management Platform",
+    "domain": "Software Applications",
+    "category": "Enterprise Software",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "09",
+    "name": "Workflow and Approval Automation System",
+    "domain": "Software Applications",
+    "category": "Enterprise Software",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "10",
+    "name": "Cloud-Native Microservices Platform",
+    "domain": "Software Applications",
+    "category": "Cloud Architecture",
+    "standard_security_framework": "OWASP Top 10 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "11",
+    "name": "Generative AI Content Studio",
+    "domain": "AI & Machine Learning",
+    "category": "Generative AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "12",
+    "name": "AI Code Generation and Review Assistant",
+    "domain": "AI & Machine Learning",
+    "category": "Generative AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "13",
+    "name": "Enterprise RAG Knowledge Assistant",
+    "domain": "AI & Machine Learning",
+    "category": "RAG / LLM",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "14",
+    "name": "Intelligent Document Question-Answering Platform",
+    "domain": "AI & Machine Learning",
+    "category": "RAG / Document AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "15",
+    "name": "AI Sales Discovery Assistant",
+    "domain": "AI & Machine Learning",
+    "category": "Agentic AI / RAG",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "16",
+    "name": "Autonomous AI Research Agent",
+    "domain": "AI & Machine Learning",
+    "category": "Agentic AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "17",
+    "name": "AI Software Engineering Agent",
+    "domain": "AI & Machine Learning",
+    "category": "Agentic AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "18",
+    "name": "Predictive Customer Churn System",
+    "domain": "AI & Machine Learning",
+    "category": "Machine Learning",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "19",
+    "name": "Intelligent Fraud Detection Platform",
+    "domain": "AI & Machine Learning",
+    "category": "Machine Learning",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "20",
+    "name": "Sales Forecasting and Demand Prediction System",
+    "domain": "AI & Machine Learning",
+    "category": "Predictive Analytics",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "21",
+    "name": "NLP-Based Ticket Classification System",
+    "domain": "AI & Machine Learning",
+    "category": "NLP",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "22",
+    "name": "Enterprise Semantic Search Platform",
+    "domain": "AI & Machine Learning",
+    "category": "NLP / Search",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "23",
+    "name": "Computer Vision Quality Inspection System",
+    "domain": "AI & Machine Learning",
+    "category": "Computer Vision",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "24",
+    "name": "Intelligent OCR and Data Extraction Platform",
+    "domain": "AI & Machine Learning",
+    "category": "Document AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "25",
+    "name": "Personalized Recommendation Engine",
+    "domain": "AI & Machine Learning",
+    "category": "Machine Learning",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "26",
+    "name": "Multi-Agent Enterprise Workflow Platform",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "Multi-Agent AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "27",
+    "name": "Intelligent Business Process Automation Platform",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "AI Automation",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "28",
+    "name": "Enterprise AI Copilot Platform",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "AI Copilot",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "29",
+    "name": "AI Decision Support and Risk Scoring System",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "Decision Intelligence",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "30",
+    "name": "AI Planning and Resource Optimization Engine",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "Optimization / AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "31",
+    "name": "Domain-Specific LLM Adaptation Platform",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "Custom Models",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "32",
+    "name": "AI Guardrails and Evaluation Platform",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "AI Safety / LLMOps",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "33",
+    "name": "Multimodal Enterprise Assistant",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "Multimodal AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "34",
+    "name": "Conversational Voice AI Platform",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "Conversational AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "35",
+    "name": "AI Personalization and Customer Experience Engine",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "Personalization AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "36",
+    "name": "MLOps Model Lifecycle Management Platform",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "MLOps",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "37",
+    "name": "LLMOps Monitoring and Evaluation Platform",
+    "domain": "Agentic AI & Advanced AI",
+    "category": "LLMOps",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "38",
+    "name": "Automated Application Security Validation Platform",
+    "domain": "Cybersecurity",
+    "category": "Application Security",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "39",
+    "name": "Static Application Security Testing Engine",
+    "domain": "Cybersecurity",
+    "category": "SAST",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "40",
+    "name": "Dynamic Application Security Testing Platform",
+    "domain": "Cybersecurity",
+    "category": "DAST",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "41",
+    "name": "Software Composition Analysis and SBOM Platform",
+    "domain": "Cybersecurity",
+    "category": "SCA",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "42",
+    "name": "Secrets Detection and Credential Exposure Scanner",
+    "domain": "Cybersecurity",
+    "category": "Security Engineering",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "43",
+    "name": "Infrastructure-as-Code Security Analyzer",
+    "domain": "Cybersecurity",
+    "category": "Cloud Security",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "44",
+    "name": "Security Operations and Incident Response Platform",
+    "domain": "Cybersecurity",
+    "category": "SecOps",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "45",
+    "name": "Threat Intelligence and Detection Platform",
+    "domain": "Cybersecurity",
+    "category": "Threat Intelligence",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "46",
+    "name": "Identity and Access Management Platform",
+    "domain": "Cybersecurity",
+    "category": "IAM",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "47",
+    "name": "AI-Powered Vulnerability Triage Assistant",
+    "domain": "Cybersecurity",
+    "category": "AI Security",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "48",
+    "name": "AI Red-Team and LLM Security Testing Platform",
+    "domain": "Cybersecurity",
+    "category": "AI Security",
+    "standard_security_framework": "OWASP ASVS / NIST SP 800-53 / CIS Benchmarks"
+  },
+  {
+    "id": "49",
+    "name": "Enterprise Data Integration and ETL Platform",
+    "domain": "Data Engineering & Analytics",
+    "category": "Data Engineering",
+    "standard_security_framework": "NIST SP 800-53 / SOC 2 Type II / ISO 27701"
+  },
+  {
+    "id": "50",
+    "name": "Real-Time Event Streaming Platform",
+    "domain": "Data Engineering & Analytics",
+    "category": "Stream Processing",
+    "standard_security_framework": "NIST SP 800-53 / SOC 2 Type II / ISO 27701"
+  },
+  {
+    "id": "51",
+    "name": "Enterprise Data Warehouse and Analytics Platform",
+    "domain": "Data Engineering & Analytics",
+    "category": "Data Warehousing",
+    "standard_security_framework": "NIST SP 800-53 / SOC 2 Type II / ISO 27701"
+  },
+  {
+    "id": "52",
+    "name": "Executive Business Intelligence Dashboard",
+    "domain": "Data Engineering & Analytics",
+    "category": "BI / Analytics",
+    "standard_security_framework": "NIST SP 800-53 / SOC 2 Type II / ISO 27701"
+  },
+  {
+    "id": "53",
+    "name": "Enterprise Data Governance and Lineage Platform",
+    "domain": "Data Engineering & Analytics",
+    "category": "Data Governance",
+    "standard_security_framework": "NIST SP 800-53 / SOC 2 Type II / ISO 27701"
+  },
+  {
+    "id": "54",
+    "name": "Enterprise Knowledge Graph Platform",
+    "domain": "Data Engineering & Analytics",
+    "category": "Knowledge Graphs",
+    "standard_security_framework": "NIST SP 800-53 / SOC 2 Type II / ISO 27701"
+  },
+  {
+    "id": "55",
+    "name": "Distributed Search and Retrieval Platform",
+    "domain": "Data Engineering & Analytics",
+    "category": "Search Engineering",
+    "standard_security_framework": "NIST SP 800-53 / SOC 2 Type II / ISO 27701"
+  },
+  {
+    "id": "56",
+    "name": "Database Performance and Data Access Platform",
+    "domain": "Data Engineering & Analytics",
+    "category": "Database Engineering",
+    "standard_security_framework": "NIST SP 800-53 / SOC 2 Type II / ISO 27701"
+  },
+  {
+    "id": "57",
+    "name": "Automated CI/CD Delivery Platform",
+    "domain": "DevOps & Cloud",
+    "category": "DevOps",
+    "standard_security_framework": "SLSA Level 3 / CIS Kubernetes Benchmark / NIST SP 800-204"
+  },
+  {
+    "id": "58",
+    "name": "Infrastructure Provisioning and Configuration Platform",
+    "domain": "DevOps & Cloud",
+    "category": "Infrastructure as Code",
+    "standard_security_framework": "SLSA Level 3 / CIS Kubernetes Benchmark / NIST SP 800-204"
+  },
+  {
+    "id": "59",
+    "name": "Kubernetes Application Deployment Platform",
+    "domain": "DevOps & Cloud",
+    "category": "Cloud Native",
+    "standard_security_framework": "SLSA Level 3 / CIS Kubernetes Benchmark / NIST SP 800-204"
+  },
+  {
+    "id": "60",
+    "name": "Centralized Observability Platform",
+    "domain": "DevOps & Cloud",
+    "category": "Observability",
+    "standard_security_framework": "SLSA Level 3 / CIS Kubernetes Benchmark / NIST SP 800-204"
+  },
+  {
+    "id": "61",
+    "name": "Site Reliability and Incident Automation Platform",
+    "domain": "DevOps & Cloud",
+    "category": "SRE",
+    "standard_security_framework": "SLSA Level 3 / CIS Kubernetes Benchmark / NIST SP 800-204"
+  },
+  {
+    "id": "62",
+    "name": "Cloud Cost Management and FinOps Platform",
+    "domain": "DevOps & Cloud",
+    "category": "FinOps",
+    "standard_security_framework": "SLSA Level 3 / CIS Kubernetes Benchmark / NIST SP 800-204"
+  },
+  {
+    "id": "63",
+    "name": "Internal Developer Portal",
+    "domain": "DevOps & Cloud",
+    "category": "Platform Engineering",
+    "standard_security_framework": "SLSA Level 3 / CIS Kubernetes Benchmark / NIST SP 800-204"
+  },
+  {
+    "id": "64",
+    "name": "Disaster Recovery and Business Continuity Platform",
+    "domain": "DevOps & Cloud",
+    "category": "Reliability Engineering",
+    "standard_security_framework": "SLSA Level 3 / CIS Kubernetes Benchmark / NIST SP 800-204"
+  },
+  {
+    "id": "65",
+    "name": "Digital Payments and Transaction Reconciliation Platform",
+    "domain": "Industry Solutions",
+    "category": "FinTech",
+    "standard_security_framework": "PCI-DSS v4.0 / SOC 2 Type II / ISO 27001"
+  },
+  {
+    "id": "66",
+    "name": "Hospital and Clinical Workflow Management System",
+    "domain": "Industry Solutions",
+    "category": "Healthcare",
+    "standard_security_framework": "HIPAA Security Rule / HITECH / HITRUST CSF"
+  },
+  {
+    "id": "67",
+    "name": "Retail Inventory and Demand Intelligence Platform",
+    "domain": "Industry Solutions",
+    "category": "Retail",
+    "standard_security_framework": "PCI-DSS / ISO 27001 / GDPR"
+  },
+  {
+    "id": "68",
+    "name": "Smart Factory and Predictive Maintenance Platform",
+    "domain": "Industry Solutions",
+    "category": "Manufacturing",
+    "standard_security_framework": "IEC 62443 / NIST SP 800-82 (OT/ICS Security)"
+  },
+  {
+    "id": "69",
+    "name": "Logistics and Fleet Optimization Platform",
+    "domain": "Industry Solutions",
+    "category": "Logistics",
+    "standard_security_framework": "ISO 27001 / NIST CSF / TAPA FSR"
+  },
+  {
+    "id": "70",
+    "name": "AI-Powered Learning Management Platform",
+    "domain": "Industry Solutions",
+    "category": "Education",
+    "standard_security_framework": "FERPA / COPPA / GDPR / SOC 2"
+  },
+  {
+    "id": "71",
+    "name": "Smart IoT Device Management Platform",
+    "domain": "Emerging Technology",
+    "category": "IoT",
+    "standard_security_framework": "NIST SP 800-213 / ETSI EN 303 645 / IEC 62443"
+  },
+  {
+    "id": "72",
+    "name": "Edge AI Monitoring and Detection System",
+    "domain": "Emerging Technology",
+    "category": "Edge AI",
+    "standard_security_framework": "NIST SP 800-213 / OWASP Machine Learning Security"
+  },
+  {
+    "id": "73",
+    "name": "Blockchain-Based Supply Chain Traceability Platform",
+    "domain": "Emerging Technology",
+    "category": "Blockchain",
+    "standard_security_framework": "Smart Contract Security Best Practices (OpenZeppelin / SWC Registry)"
+  },
+  {
+    "id": "74",
+    "name": "Autonomous Warehouse Robotics Platform",
+    "domain": "Emerging Technology",
+    "category": "Robotics",
+    "standard_security_framework": "NIST SP 800-213 / ETSI EN 303 645 / IEC 62443"
+  },
+  {
+    "id": "75",
+    "name": "AR/VR Training and Simulation Platform",
+    "domain": "Emerging Technology",
+    "category": "Immersive Technology",
+    "standard_security_framework": "OWASP Top 10 / CIS Benchmarks / ISO 27001"
+  },
+  {
+    "id": "76",
+    "name": "Industrial Digital Twin Platform",
+    "domain": "Emerging Technology",
+    "category": "Digital Twin",
+    "standard_security_framework": "OWASP Top 10 / CIS Benchmarks / ISO 27001"
+  },
+  {
+    "id": "77",
+    "name": "Embedded Device Control and Firmware Platform",
+    "domain": "Emerging Technology",
+    "category": "Embedded Systems",
+    "standard_security_framework": "NIST SP 800-213 / ETSI EN 303 645 / IEC 62443"
+  },
+  {
+    "id": "78",
+    "name": "Multiplayer Game Backend Platform",
+    "domain": "Emerging Technology",
+    "category": "Game Development",
+    "standard_security_framework": "OWASP Top 10 / Anti-Cheat & Fair Play Architecture"
+  },
+  {
+    "id": "79",
+    "name": "Visual Low-Code Workflow Builder",
+    "domain": "Emerging Technology",
+    "category": "Low-Code Development",
+    "standard_security_framework": "OWASP Top 10 / CIS Benchmarks / ISO 27001"
+  },
+  {
+    "id": "80",
+    "name": "Automated Software Quality and Test Platform",
+    "domain": "Emerging Technology",
+    "category": "Quality Engineering",
+    "standard_security_framework": "OWASP Top 10 / CIS Benchmarks / ISO 27001"
+  },
+  {
+    "id": "81",
+    "name": "Accessibility Assistant Platform",
+    "domain": "Emerging Technology",
+    "category": "Accessibility Technology",
+    "standard_security_framework": "OWASP Top 10 / CIS Benchmarks / ISO 27001"
+  },
+  {
+    "id": "82",
+    "name": "Privacy and Data Masking Platform",
+    "domain": "Emerging Technology",
+    "category": "Privacy Engineering",
+    "standard_security_framework": "ISO/IEC 27701 / NIST Privacy Framework / GDPR Art. 25 & 32"
+  },
+  {
+    "id": "83",
+    "name": "Green Cloud Optimization Platform",
+    "domain": "Emerging Technology",
+    "category": "Sustainable Software",
+    "standard_security_framework": "OWASP Top 10 / CIS Benchmarks / ISO 27001"
+  },
+  {
+    "id": "84",
+    "name": "AI-Powered DevOps Incident Copilot",
+    "domain": "AI + Software Hybrid",
+    "category": "AIOps",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "85",
+    "name": "Enterprise AI Governance and Compliance Platform",
+    "domain": "AI + Software Hybrid",
+    "category": "AI Governance",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "86",
+    "name": "Intelligent Invoice Processing Platform",
+    "domain": "AI + Software Hybrid",
+    "category": "Document AI / Automation",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "87",
+    "name": "AI-Powered Recruitment and Talent Matching Platform",
+    "domain": "AI + Software Hybrid",
+    "category": "HR Tech / AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "88",
+    "name": "Intelligent Contract Analysis Platform",
+    "domain": "AI + Software Hybrid",
+    "category": "LegalTech / AI",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "89",
+    "name": "AI Customer Support and Resolution Platform",
+    "domain": "AI + Software Hybrid",
+    "category": "Customer Experience",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  },
+  {
+    "id": "90",
+    "name": "Enterprise AI Cost and Performance Optimizer",
+    "domain": "AI + Software Hybrid",
+    "category": "LLMOps / FinOps",
+    "standard_security_framework": "OWASP Top 10 for LLM / NIST AI RMF / MITRE ATLAS"
+  }
+]
